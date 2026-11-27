@@ -19,7 +19,7 @@ export const ExperienceSection: React.FC = () => {
           05
         </span>
         <h2 className="font-mono font-bold text-base sm:text-lg tracking-wider uppercase text-black">
-          RIWAYAT PENGALAMAN
+            PENGALAMAN
         </h2>
       </div>
 

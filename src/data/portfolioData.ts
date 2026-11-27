@@ -6,7 +6,7 @@ export const HERO_DATA = {
   name: 'FEBRITAMA RAKA QUALITA AKHSANA',
   role: 'Web & Front-End Developer',
   specialization: 'Aksesibilitas Web (WCAG 2.2 Level AA) & Desain UI/UX',
-  bio: 'Lulusan Informatika Universitas Islam Indonesia (IPK 3.70, Cum Laude) yang berfokus pada aksesibilitas web dan pengembangan front-end. Merancang ulang situs pemerintah daerah hingga memenuhi WCAG 2.2 Level AA dan menaikkan skor aksesibilitasnya memenuhi standar WCAG 2.2. Berpengalaman membangun proyek web, Android, dan game Unity dalam tim serta memiliki visi untuk mengembangkan software yang fungsional, adaptif, dan mudah digunakan semua pengguna.',
+  bio: 'Lulusan Informatika Universitas Islam Indonesia (IPK 3.70, Cum Laude) yang berfokus pada front-end & web development. Merancang ulang situs pemerintah daerah hingga memenuhi WCAG 2.2 Level AA dan menaikkan skor aksesibilitasnya memenuhi standar WCAG 2.2. Berpengalaman membangun proyek web, Android, dan game Unity dalam tim serta memiliki visi untuk mengembangkan software yang fungsional, adaptif, dan mudah digunakan semua pengguna.',
   location: 'Sleman, Daerah Istimewa Yogyakarta 55584',
   email: 'febriraka34@gmail.com',
   phone: '+62 881 2625 922',
@@ -20,9 +20,9 @@ export const ABOUT_DATA = {
   sectionNumber: '01',
   title: 'TENTANG SAYA',
   paragraphs: [
-    'Lulusan Informatika Universitas Islam Indonesia (IPK 3.70, Cum Laude) yang berfokus pada aksesibilitas web dan pengembangan front-end.',
-    'Merancang ulang situs pemerintah daerah hingga memenuhi standar WCAG 2.2 Level AA dan menaikkan skor aksesibilitasnya dari 60 menjadi 95 (skor 2-4/10 menjadi 9-10/10 dengan memperbaiki 40+ masalah melalui adopsi HTML semantik, WAI-ARIA, dan navigasi keyboard).',
-    'Berpengalaman membangun proyek web, Android, dan game Unity dalam tim serta memiliki visi untuk mengembangkan software yang fungsional, adaptif, dan mudah digunakan semua pengguna.',
+    'Lulusan Informatika Universitas Islam Indonesia (IPK 3.70, Cum Laude) yang berfokus pada front-end & web development.',
+    'Merancang ulang situs pemerintah daerah hingga memenuhi standar WCAG 2.2 Level AA dengan meningkatan skor aksesibilitas dari 60 menjadi 95 (skor 2-4/10 menjadi 9-10/10 dengan memperbaiki 40+ masalah melalui adopsi HTML semantik, WAI-ARIA, dan navigasi keyboard).',
+    'Memiliki pengalaman dalam membangun proyek web, Android, dan game Unity dalam tim serta memiliki visi untuk mengembangkan software yang fungsional, adaptif, dan mudah digunakan semua pengguna.',
   ],
 };
 
@@ -41,7 +41,7 @@ export const SKILLS_DATA: SkillColumn[] = [
     title: 'WEB & DESAIN',
     skills: [
       'HTML Semantik & CSS3',
-      'JavaScript (ES6+) & TypeScript',
+      'JavaScript & TypeScript',
       'React.js',
       'Figma (UI/UX Design)',
       'Prototyping & Wireframing',
@@ -85,7 +85,7 @@ export const PROJECTS_DATA: Project[] = [
       'Menaikkan skor aksesibilitas dari 2-4/10 menjadi 9-10/10 dengan memperbaiki 40+ masalah dengan mengadopsi WCAG 2.2 Level AA (HTML semantik, WAI-ARIA, navigasi keyboard).',
       'Memperbaiki sistem navigasi guna mempermudah pengguna dalam mengakses informasi perizinan dan investasi secara transparan.',
       'Mengaudit halaman dengan WAVE, dan pembaca layar NVDA, serta menguji langsung ke pengguna penyandang disabilitas.',
-      'Menyusun skripsi dengan metode Design Science Research dan prototipe React/TypeScript.',
+      'Menyusun skripsi dengan metode Design Science Research dan prototipe TypeScript/React.',
     ],
     archTree: `├── ui-ux-design/
 │   ├── figma-wireframes/
@@ -338,9 +338,9 @@ export const EDUCATION_DATA: ExperienceItem[] = [
     role: 'S1 INFORMATIKA – IPK 3.70 / 4.00 (CUM LAUDE)',
     company: 'UNIVERSITAS ISLAM INDONESIA',
     description:
-      'Menyusun skripsi tentang perancangan ulang aksesibilitas situs pemerintah daerah dengan metode Design Science Research dan prototipe React/TypeScript.',
+      'Menyusun skripsi tentang perancangan ulang aksesibilitas situs pemerintah daerah dengan metode Design Science Research dan prototipe TypeScript/React.',
     bullets: [
-      'Menyusun skripsi tentang perancangan ulang aksesibilitas situs pemerintah daerah dengan metode Design Science Research dan prototipe React/TypeScript.',
+      'Menyusun skripsi tentang perancangan ulang aksesibilitas situs pemerintah daerah dengan metode Design Science Research dan prototipe TypeScript/React.',
       'Lulus dengan predikat kelulusan Cum Laude dengan Indeks Prestasi Kumulatif (IPK) 3.70 dari skala 4.00.',
     ],
   },
@@ -355,6 +355,13 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     description:
       'Sertifikat kemahiran bahasa Inggris resmi yang diterbitkan oleh CILACS Universitas Islam Indonesia dengan skor 559.',
     imageUrl: '/certificate-cept.jpg',
+  },
+  {
+    title: 'Belajar Dasar Manajemen Proyek',
+    issuer: 'Dicoding Indonesia',
+    period: 'Nov 2026 – Nov 2029',
+    description:
+      'Sertifikat kompetensi yang diterbitkan oleh Dicoding Indonesia atas penguasaan dasar-dasar manajemen proyek, meliputi siklus hidup proyek, perencanaan, dan metodologi pelaksanaannya.',
   },
 ];
 
@@ -404,7 +411,7 @@ PENDIDIKAN
 ----------------------------------------------------------------------
 Universitas Islam Indonesia                                Sep 2022 – Jul 2026
 S1 Informatika – IPK 3.70 / 4.00 (Cum Laude)
-• Menyusun skripsi tentang perancangan ulang aksesibilitas situs pemerintah daerah dengan metode Design Science Research dan prototipe React/TypeScript.
+• Menyusun skripsi tentang perancangan ulang aksesibilitas situs pemerintah daerah dengan metode Design Science Research dan prototipe TypeScript/React.
 
 PENGALAMAN PROYEK
 ----------------------------------------------------------------------
@@ -437,6 +444,9 @@ SERTIFIKASI
 ----------------------------------------------------------------------
 Certificate of English Proficiency Test (CEPT) – Skor 559  Okt 2025 – Okt 2027
 CILACS Universitas Islam Indonesia
+
+Belajar Dasar Manajemen Proyek                             Nov 2026 – Nov 2029
+Dicoding Indonesia
 
 KEAHLIAN & BAHASA
 ----------------------------------------------------------------------

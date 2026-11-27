@@ -45,12 +45,12 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Role & Specialization Badges */}
           <div className="hero-anim hero-anim-d3 flex flex-wrap gap-1.5 mb-6">
-            <span className="bg-[#0026e6] text-white font-mono text-[11px] font-bold px-2.5 py-1 uppercase tracking-wide">
+            <span className="bg-[#0026e6] text-white font-mono text-[12px] font-bold px-2.5 py-1 uppercase tracking-wide">
               {HERO_DATA.role}
             </span>
-            <span className="bg-[#dfff00] text-black font-mono text-[11px] font-bold px-2.5 py-1 border border-black uppercase tracking-wide">
+            {/* <span className="bg-[#dfff00] text-black font-mono text-[11px] font-bold px-2.5 py-1 border border-black uppercase tracking-wide">
               WCAG 2.2 LEVEL AA (SKOR 60 → 95)
-            </span>
+            </span> */}
           </div>
 
           {/* Divider Bar */}
