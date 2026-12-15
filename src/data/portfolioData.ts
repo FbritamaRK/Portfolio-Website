@@ -148,7 +148,7 @@ export const PROJECTS_DATA: Project[] = [
     description:
       'Aplikasi simulator psikotes interaktif untuk Tes Kraepelin dan Tes Pauli (Tes Koran / Hitungan Cepat) berbasis web yang dirancang untuk persiapan ujian asesmen seleksi kerja profesional (BUMN, Perbankan, Swasta, CPNS). Dilengkapi sistem auto-timer 15 detik/lajur, audio synthesizer sinyal lonceng "PINDAH LAJUR!", serta directional adaptive auto-scroll.',
     techStack: ['JavaScript (ES6+)', 'HTML5 & CSS3', 'Web Audio API', 'Adaptive Auto-Scroll', 'Performance Metrics'],
-    demoUrl: 'https://kraeplinpaulisimulator.vercel.app',
+    demoUrl: 'https://kraeplin-simulator.vercel.app/',
     repoUrl: 'https://github.com/FbritamaRK/Kraeplin-Simulator',
     metrics: 'Web Audio Synthesizer | Adaptive Auto-Scroll | Standar Asesmen 50 Lajur @ 15s',
     highlights: [
