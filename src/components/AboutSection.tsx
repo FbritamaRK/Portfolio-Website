@@ -1,31 +1,74 @@
-import React, { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { ABOUT_DATA } from '../data/portfolioData';
-import { useScrollAnimation, useStaggerAnimation } from '../hooks/useScrollAnimation';
-import profileGraduationImg from '../assets/profile-graduation.jpg';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export const AboutSection: React.FC = () => {
-  const headerRef = useScrollAnimation<HTMLDivElement>({ threshold: 0.2 });
-  const contentRef = useStaggerAnimation<HTMLDivElement>({ staggerMs: 90 });
-  const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const ipkRef = useRef<HTMLSpanElement>(null);
+  const scoreRef = useRef<HTMLSpanElement>(null);
 
-  // Close modal on Escape key & manage body scroll
-  useEffect(() => {
-    if (!isPhotoModalOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsPhotoModalOpen(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(
+        {
+          reduceMotion: '(prefers-reduced-motion: reduce)',
+        },
+        (context) => {
+          if (context.conditions?.reduceMotion) return;
 
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [isPhotoModalOpen]);
+          if (ipkRef.current) {
+            const ipkObj = { val: 0 };
+            gsap.to(ipkObj, {
+              val: 3.7,
+              duration: 1.1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: ipkRef.current,
+                start: 'top 88%',
+                once: true,
+              },
+              onUpdate: () => {
+                if (ipkRef.current) {
+                  ipkRef.current.textContent = ipkObj.val.toFixed(2);
+                }
+              },
+            });
+          }
+
+          if (scoreRef.current) {
+            const scoreObj = { val: 60 };
+            gsap.to(scoreObj, {
+              val: 95,
+              duration: 1.1,
+              ease: 'power2.out',
+              snap: { val: 1 },
+              scrollTrigger: {
+                trigger: scoreRef.current,
+                start: 'top 88%',
+                once: true,
+              },
+              onUpdate: () => {
+                if (scoreRef.current) {
+                  scoreRef.current.textContent = String(Math.round(scoreObj.val));
+                }
+              },
+            });
+          }
+        }
+      );
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
 
   return (
+<<<<<<< HEAD
     <section id="tentang" className="border-b-2 border-black px-6 py-8 sm:px-10 sm:py-10 bg-white">
       {/* Section Header */}
       <div
@@ -108,36 +151,70 @@ export const AboutSection: React.FC = () => {
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs"
           onClick={() => setIsPhotoModalOpen(false)}
         >
+=======
+    <section
+      id="tentang"
+      ref={sectionRef}
+      className="bg-background text-foreground border-b border-border py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="gsap-reveal pb-6 relative">
+          <span className="inline-flex items-center rounded-md border border-border bg-accent px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-accent-foreground mb-4">
+            01 &middot; Tentang Saya
+          </span>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.12] text-foreground">
+            Membangun web yang fungsional dan aksesibel
+          </h2>
+>>>>>>> v2
           <div
-            className="relative bg-white border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] max-w-sm sm:max-w-md w-full flex flex-col overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="bg-black text-white px-3 py-2 flex items-center justify-between border-b-2 border-black">
-              <span className="font-mono text-xs font-bold tracking-wider uppercase">
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsPhotoModalOpen(false)}
-                className="bg-white text-black p-1 hover:bg-[#ffff00] transition border border-black cursor-pointer"
-                title="Tutup (Esc)"
-                aria-label="Tutup modal foto"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            {/* Modal Image Body */}
-            <div className="p-3 bg-neutral-100 flex items-center justify-center overflow-auto max-h-[82vh]">
-              <img
-                src={profileGraduationImg}
-                alt="Foto Febritama Raka Qualita Akhsana"
-                className="max-h-[76vh] w-auto object-contain border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-              />
-            </div>
-          </div>
+            className="gsap-rule-draw absolute bottom-0 left-0 right-0 h-px bg-border"
+            aria-hidden="true"
+          />
         </div>
-      )}
+
+        <div className="gsap-reveal mt-8 max-w-[64ch] space-y-5 text-base sm:text-[17px] leading-[1.75] text-muted-foreground">
+          {ABOUT_DATA.paragraphs.map((para, index) => (
+            <p key={index}>{para}</p>
+          ))}
+        </div>
+
+        {/* 3-Column Metrics Strip */}
+        <dl className="mt-12 grid grid-cols-1 gap-4 border-t border-border pt-10 sm:grid-cols-3">
+          <div className="gsap-stagger-item rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 shadow-[var(--shadow-2xs)]">
+            <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Akademik UII
+            </dt>
+            <dd className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground">
+              IPK <span ref={ipkRef}>3.70</span> Cum Laude
+            </dd>
+            <dd className="mt-1.5 text-sm leading-[1.65] text-muted-foreground">
+              S1 Informatika dengan riset Design Science Research.
+            </dd>
+          </div>
+          <div className="gsap-stagger-item rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 shadow-[var(--shadow-2xs)]">
+            <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Audit WCAG 2.2 AA
+            </dt>
+            <dd className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground">
+              Skor 60 &rarr; <span ref={scoreRef}>95</span>
+            </dd>
+            <dd className="mt-1.5 text-sm leading-[1.65] text-muted-foreground">
+              Memperbaiki 40+ isu aksesibilitas dengan WAVE &amp; NVDA.
+            </dd>
+          </div>
+          <div className="gsap-stagger-item rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 shadow-[var(--shadow-2xs)]">
+            <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Kolaborasi Tim
+            </dt>
+            <dd className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground">
+              Web, Mobile &amp; Game
+            </dd>
+            <dd className="mt-1.5 text-sm leading-[1.65] text-muted-foreground">
+              React/TypeScript, Android Kotlin MVVM, dan Unity C#.
+            </dd>
+          </div>
+        </dl>
+      </div>
     </section>
   );
 };

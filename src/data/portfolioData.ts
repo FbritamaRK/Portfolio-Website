@@ -6,7 +6,11 @@ export const HERO_DATA = {
   name: 'FEBRITAMA RAKA QUALITA AKHSANA',
   role: 'Web & Front-End Developer',
   specialization: 'Aksesibilitas Web (WCAG 2.2 Level AA) & Desain UI/UX',
+<<<<<<< HEAD
   bio: 'Lulusan Informatika Universitas Islam Indonesia (IPK 3.70, Cum Laude) yang berfokus pada front-end & web development. Merancang ulang situs pemerintah daerah hingga memenuhi WCAG 2.2 Level AA dan menaikkan skor aksesibilitasnya memenuhi standar WCAG 2.2. Berpengalaman membangun proyek web, Android, dan game Unity dalam tim serta memiliki visi untuk mengembangkan software yang fungsional, adaptif, dan mudah digunakan semua pengguna.',
+=======
+  bio: 'Lulusan S1 Informatika Universitas Islam Indonesia (IPK 3,70, Cum Laude) yang fokus pada front-end dan web development berbasis human-centered. Merancang ulang situs pemerintah daerah hingga memenuhi WCAG 2.2 AA dengan meningkatkan skor aksesibilitas dari 60 menjadi 95, diuji langsung dengan pembaca layar NVDA dan pengguna disabilitas. Berpengalaman dengan React.js, TypeScript, Figma, Kotlin (Android), dan Unity dalam proyek tim. Adaptif, kolaboratif, dan siap berkontribusi di bidang pengembangan, desain, maupun pengujian produk digital.',
+>>>>>>> v2
   location: 'Sleman, Daerah Istimewa Yogyakarta 55584',
   email: 'febriraka34@gmail.com',
   phone: '+62 881 2625 922',
@@ -14,6 +18,8 @@ export const HERO_DATA = {
   github: 'https://github.com/FbritamaRK',
   portfolioUrl: 'https://portfolrk.vercel.app',
   cvDriveUrl: 'https://drive.google.com/drive/folders/12zl4iqQ76i23wDoYTdYwzo-exFyT6SC9?usp=drive_link',
+  // Ganti dengan tautan berbagi file CV ATS di Google Drive
+  cvAtsUrl: 'https://drive.google.com/drive/folders/12zl4iqQ76i23wDoYTdYwzo-exFyT6SC9?usp=drive_link',
 };
 
 export const ABOUT_DATA = {
@@ -68,9 +74,27 @@ export const SKILLS_DATA: SkillColumn[] = [
   },
 ];
 
+/*
+  CARA MENAMBAH PROYEK: salin blok ini ke dalam PROJECTS_DATA, lalu isi.
+  Urutan di daftar = urutan tampil. Untuk menghapus, buang satu blok { ... }.
+
+  {
+    id: 'project-nama-unik',        // wajib, tidak boleh sama
+    tag: '#PROYEK-07',              // wajib
+    title: 'Judul lengkap proyek',  // wajib, tampil di jendela detail
+    shortTitle: 'Judul pendek',     // tampil di kartu
+    summary: 'Satu kalimat inti.',  // tampil di kartu
+    description: 'Penjelasan lengkap.',          // wajib
+    techStack: ['React', 'TypeScript', 'Figma'], // wajib, 3 pertama tampil di kartu
+    demoUrl: 'https://...',         // boleh dihapus
+    repoUrl: 'https://...',         // boleh dihapus
+  },
+*/
 export const PROJECTS_DATA: Project[] = [
   {
     id: 'project-dpmptsp',
+    shortTitle: 'Situs DPMPTSP',
+    summary: 'Skor aksesibilitas naik dari 60 ke 95.',
     tag: '#PROYEK-01',
     title: 'Perancangan Ulang Situs DPMPTSP Kab. Gunungkidul',
     subtitle: 'Proyek Tugas Akhir S1 (Sep 2025 – Jun 2026)',
@@ -108,6 +132,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'project-mangrove-bleberan',
+    shortTitle: 'Ekowisata Mangrove',
+    summary: 'Situs edukasi dan konservasi untuk Dusun Bleberan.',
     tag: '#PROYEK-02',
     title: 'Situs Ekowisata Mangrove Dusun Bleberan',
     subtitle: 'Proyek Pengabdian Masyarakat / KKN (Jan 2026 – Mar 2026)',
@@ -142,6 +168,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'project-kraeplin-simulator',
+    shortTitle: 'Simulator Kraepelin',
+    summary: 'Latihan psikotes dengan timer dan sinyal suara.',
     tag: '#PROYEK-03',
     title: 'Kraepelin & Pauli Simulator',
     subtitle: 'Web Application - Interactive Psychological Assessment (2026)',
@@ -167,6 +195,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'project-intelligence-test',
+    shortTitle: 'Tes Ketelitian',
+    summary: 'Latihan clerical test untuk seleksi kerja.',
     tag: '#PROYEK-04',
     title: 'Simulasi Tes Ketelitian Data (Clerical Test)',
     subtitle: 'Web Application - Interactive Psychological Assessment (2026)',
@@ -203,6 +233,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'project-recyclearn',
+    shortTitle: 'Recyclearn',
+    summary: 'Aplikasi Android untuk belajar memilah sampah.',
     tag: '#PROYEK-05',
     title: 'Recyclearn – Edukasi Pengelolaan Sampah',
     subtitle: 'Team Project, Universitas Islam Indonesia (Okt 2024 – Jan 2025)',
@@ -275,8 +307,28 @@ export const PROJECTS_DATA: Project[] = [
   },
 ];
 
+/*
+  PENGALAMAN
+  Menambah: salin blok di bawah ke dalam EXPERIENCE_DATA. Menghapus: buang satu blok { ... }.
+  Mengedit: ubah isinya. Urutan di daftar = urutan tampil.
+
+  {
+    shortRole: 'Front-End',          // judul besar di halaman
+    place: 'Nama proyek / instansi', // baris tebal
+    summary: 'Satu kalimat inti.',   // baris ringkas
+    period: 'Jan 2027 – Mar 2027',
+    periodStyle: 'outline',
+    role: 'Nama posisi lengkap',     // dipakai di ringkasan CV
+    company: 'Nama proyek lengkap',  // dipakai di ringkasan CV
+    description: 'Penjelasan singkat.',
+    bullets: ['Tugas atau hasil 1', 'Tugas atau hasil 2'],
+  },
+*/
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
+    shortRole: 'UI/UX & Web',
+    place: 'Skripsi DPMPTSP',
+    summary: 'Memperbaiki 40+ isu aksesibilitas.',
     period: 'Sep 2025 – Jun 2026',
     periodStyle: 'highlight', // Yellow badge
     role: 'Perancang UI/UX & Pengembang Web (Proyek Tugas Akhir S1)',
@@ -291,6 +343,9 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     ],
   },
   {
+    shortRole: 'Full-Stack',
+    place: 'KKN Mangrove Bleberan',
+    summary: 'Membangun situs ekowisata bersama warga.',
     period: 'Jan 2026 – Mar 2026',
     periodStyle: 'dark', // Black badge
     role: 'Pengembang Full-Stack (Proyek Pengabdian Masyarakat / KKN)',
@@ -304,6 +359,9 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     ],
   },
   {
+    shortRole: 'Android',
+    place: 'Recyclearn',
+    summary: 'Waktu buka aplikasi turun dari 4 ke 2 detik.',
     period: 'Okt 2024 – Jan 2025',
     periodStyle: 'dark', // Black badge
     role: 'Pengembang Android (Team Project, Universitas Islam Indonesia)',
@@ -317,6 +375,9 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     ],
   },
   {
+    shortRole: 'Game',
+    place: 'Fight for Castle',
+    summary: 'Mengembangkan game strategi dengan Unity.',
     period: 'Sep 2024 – Jan 2025',
     periodStyle: 'dark', // Black badge
     role: 'Pengembang Game (Team Project, Universitas Islam Indonesia)',
@@ -360,8 +421,12 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     title: 'Belajar Dasar Manajemen Proyek',
     issuer: 'Dicoding Indonesia',
     period: 'Nov 2026 – Nov 2029',
+<<<<<<< HEAD
     description:
       'Sertifikat kompetensi yang diterbitkan oleh Dicoding Indonesia atas penguasaan dasar-dasar manajemen proyek, meliputi siklus hidup proyek, perencanaan, dan metodologi pelaksanaannya.',
+=======
+    description: 'Sertifikat kompetensi dasar manajemen proyek dari Dicoding Indonesia.',
+>>>>>>> v2
   },
 ];
 

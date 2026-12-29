@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { SOCIAL_LINKS, HERO_DATA } from '../data/portfolioData';
-import { Check, Copy } from 'lucide-react';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { Check, Copy, ExternalLink } from 'lucide-react';
+import { copyToClipboard } from '../utils/clipboard';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -13,16 +13,11 @@ export const ContactSection: React.FC = () => {
   const [statusMessage, setStatusMessage] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const headerRef = useScrollAnimation<HTMLDivElement>({ threshold: 0.2 });
-  const bannerRef = useScrollAnimation<HTMLDivElement>({ threshold: 0.2 });
-  const formColRef = useScrollAnimation<HTMLDivElement>({ threshold: 0.1 });
-  const linksColRef = useScrollAnimation<HTMLDivElement>({ threshold: 0.1 });
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus('error');
-      setStatusMessage('[PERINGATAN]: Mohon isi semua kolom yang diperlukan (Nama, Email, dan Pesan).');
+      setStatusMessage('Mohon lengkapi seluruh kolom wajib: Nama, Email, dan Pesan.');
       return;
     }
 
@@ -34,7 +29,7 @@ export const ContactSection: React.FC = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: formData.name,
@@ -50,7 +45,9 @@ export const ContactSection: React.FC = () => {
 
       if (response.ok) {
         setStatus('success');
-        setStatusMessage('✓ Pesan berhasil terkirim ke email febriraka34@gmail.com! Terima kasih, saya akan segera merespons.');
+        setStatusMessage(
+          `Pesan berhasil dikirim ke ${HERO_DATA.email}. Terima kasih, saya akan segera merespons.`
+        );
         setFormData({ name: '', email: '', message: '' });
         setTimeout(() => setStatus('idle'), 10000);
       } else {
@@ -60,188 +57,191 @@ export const ContactSection: React.FC = () => {
     } catch (error) {
       console.error('Submit error:', error);
       setStatus('error');
-      setStatusMessage('[GAGAL]: Terjadi gangguan koneksi saat mengirim pesan. Anda dapat mengirim email secara langsung ke febriraka34@gmail.com.');
+      setStatusMessage(
+        `Terjadi gangguan koneksi saat mengirim pesan. Silakan kirim email langsung ke ${HERO_DATA.email}.`
+      );
     }
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(HERO_DATA.email);
+  const handleCopyEmail = async () => {
+    await copyToClipboard(HERO_DATA.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
   return (
-    <section id="kontak" className="border-b-2 border-black px-6 py-8 sm:px-10 sm:py-10 bg-white">
-      {/* Section Header */}
-      <div
-        ref={headerRef}
-        className="animate-on-scroll anim-fade-left flex items-center pb-2 border-b-2 border-black mb-6"
-      >
-        <span className="bg-black text-white px-2 py-0.5 font-mono text-xs sm:text-sm font-bold mr-2.5">
-          06
-        </span>
-        <h2 className="font-mono font-bold text-base sm:text-lg tracking-wider uppercase text-black">
-          HUBUNGI SAYA
+    <section id="kontak" className="dark mx-2 mb-4 rounded-[2.5rem] bg-background text-foreground py-20 sm:py-28">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <h2 className="gsap-reveal text-center font-display text-6xl sm:text-9xl font-medium tracking-[-0.04em]">
+          Ayo ngobrol
         </h2>
-      </div>
+        <p className="gsap-reveal mt-4 text-center text-lg text-muted-foreground">Terbuka untuk kerja front-end dan audit aksesibilitas.</p>
 
-      {/* Callout Notice Banner */}
-      <div
-        ref={bannerRef}
-        className="animate-on-scroll anim-fade-up bg-neutral-100 p-3.5 sm:p-4 text-xs sm:text-sm font-mono text-black mb-6 border-l-4 border-black leading-relaxed"
-      >
-        Apakah Anda memiliki proyek menarik, peluang kerja sama, atau pertanyaan teknis? Kirimkan pesan melalui formulir di bawah ini.
-      </div>
-
-      {/* 2-Column Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Left Column: Form */}
-        <div
-          ref={formColRef}
-          className="animate-on-scroll anim-fade-left border-2 border-black p-5 sm:p-6 bg-white flex flex-col justify-between"
-        >
-          <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
-            {/* Field: Full Name */}
-            <div>
-              <label htmlFor="input-name" className="font-bold text-black block mb-1.5 uppercase">
-                NAMA LENGKAP *
-              </label>
-              <input
-                id="input-name"
-                type="text"
-                required
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Masukkan nama Anda"
-                className="w-full border-2 border-black p-2.5 font-mono text-xs sm:text-sm outline-none focus:bg-neutral-50 transition"
-              />
-            </div>
-
-            {/* Field: Email */}
-            <div>
-              <label htmlFor="input-email" className="font-bold text-black block mb-1.5 uppercase">
-                ALAMAT EMAIL *
-              </label>
-              <input
-                id="input-email"
-                type="email"
-                required
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="nama@domain.com"
-                className="w-full border-2 border-black p-2.5 font-mono text-xs sm:text-sm outline-none focus:bg-neutral-50 transition"
-              />
-            </div>
-
-            {/* Field: Message */}
-            <div>
-              <label htmlFor="input-message" className="font-bold text-black block mb-1.5 uppercase">
-                PESAN *
-              </label>
-              <textarea
-                id="input-message"
-                required
-                rows={4}
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Tuliskan pesan atau kebutuhan proyek Anda..."
-                className="w-full border-2 border-black p-2.5 font-mono text-xs sm:text-sm outline-none focus:bg-neutral-50 resize-none transition"
-              />
-            </div>
-
-            {/* Status Messages */}
-            {status === 'error' && (
-              <div className="bg-red-100 border-2 border-red-600 text-red-800 p-2.5 font-mono text-xs leading-relaxed">
-                {statusMessage || '[PERINGATAN]: Mohon isi semua kolom yang diperlukan.'}
+        <div className="gsap-reveal mt-12 grid grid-cols-1 gap-10 md:grid-cols-12">
+          {/* Left Column: Direct Details & Social Links */}
+          <div className="md:col-span-5 space-y-6">
+            <dl className="space-y-4 text-sm">
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Domisili
+                </dt>
+                <dd className="mt-1 font-medium leading-relaxed text-foreground">
+                  {HERO_DATA.location}
+                </dd>
               </div>
-            )}
-
-            {status === 'success' && (
-              <div className="bg-[#ffff00] border-2 border-black text-black p-3 font-mono text-xs font-bold leading-relaxed">
-                {statusMessage}
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Email
+                </dt>
+                <dd className="mt-1 font-semibold text-accent-foreground">{HERO_DATA.email}</dd>
               </div>
-            )}
-
-            {/* Submit Button */}
-            <button
-              id="btn-kirim-pesan"
-              type="submit"
-              disabled={status === 'submitting'}
-              className="w-full bg-black text-white py-3 px-4 font-mono font-bold text-xs sm:text-sm tracking-wider border-2 border-black hover:bg-neutral-800 transition active:scale-[0.99] cursor-pointer disabled:opacity-50"
-            >
-              {status === 'submitting' ? 'MENGIRIM PESAN KE EMAIL...' : 'KIRIM PESAN →'}
-            </button>
-
-            {/* Direct Email Link Fallback */}
-            <div className="text-center pt-1">
-              <a
-                href={`mailto:${HERO_DATA.email}?subject=Diskusi Proyek via Portfolio&body=Halo Febritama,%0D%0A%0D%0ASaya ingin berdiskusi mengenai...`}
-                className="text-neutral-500 hover:text-black underline text-[11px] font-mono transition"
-              >
-                Atau kirim langsung lewat aplikasi Email (Gmail/Outlook) ↗
-              </a>
-            </div>
-          </form>
-        </div>
-
-        {/* Right Column: Profile & Social Links */}
-        <div
-          ref={linksColRef}
-          className="animate-on-scroll anim-fade-right border-2 border-black p-5 sm:p-6 bg-white flex flex-col justify-between"
-        >
-          <div>
-            {/* Box Header */}
-            <h3 className="font-mono font-bold text-xs sm:text-sm tracking-wider uppercase text-black pb-3 border-b-2 border-black mb-4">
-              INFORMASI KONTAK &amp; TAUTAN RESMI
-            </h3>
-
-            {/* Quick Contact Info */}
-            <div className="mb-4 p-3 bg-neutral-50 border border-black space-y-1.5 font-mono text-xs">
-              <div className="flex justify-between">
-                <span className="text-neutral-500 font-bold">DOMISILI:</span>
-                <span className="text-black font-medium">{HERO_DATA.location}</span>
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Telepon / WhatsApp
+                </dt>
+                <dd className="mt-1 font-medium text-foreground">{HERO_DATA.phone}</dd>
               </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-500 font-bold">EMAIL:</span>
-                <span className="text-[#0026e6] font-bold">{HERO_DATA.email}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-500 font-bold">TELEPON/WA:</span>
-                <span className="text-black font-medium">{HERO_DATA.phone}</span>
-              </div>
+            </dl>
+
+            <div className="border-t border-border pt-3 divide-y divide-border">
+              {SOCIAL_LINKS.map((link, idx) =>
+                link.type === 'mail' ? (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="flex min-h-[44px] w-full items-center justify-between py-3 text-left text-sm text-foreground hover:text-accent-foreground hover:translate-x-0.5 transition-all"
+                  >
+                    <span className="font-medium">{link.label}</span>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                      {copiedEmail ? (
+                        <>
+                          <Check size={14} className="text-[#62ecb5]" aria-hidden="true" />
+                          <span className="font-semibold text-[#62ecb5]">Tersalin</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={14} aria-hidden="true" />
+                          <span>Salin Email</span>
+                        </>
+                      )}
+                    </span>
+                  </button>
+                ) : (
+                  <a
+                    key={idx}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[44px] items-center justify-between py-3 text-sm text-foreground hover:text-accent-foreground hover:translate-x-0.5 transition-all no-underline"
+                  >
+                    <span className="font-medium">{link.label}</span>
+                    <ExternalLink size={14} className="text-muted-foreground" aria-hidden="true" />
+                  </a>
+                )
+              )}
             </div>
 
-            {/* Links List */}
-            <div className="space-y-1 font-mono text-xs">
-              {SOCIAL_LINKS.map((link, idx) => (
-                <div
-                  key={idx}
-                  onClick={() => {
-                    if (link.type === 'mail') {
-                      handleCopyEmail();
-                    } else {
-                      window.open(link.url, '_blank');
-                    }
-                  }}
-                  className="flex items-center justify-between p-2.5 border-b border-neutral-200 hover:bg-neutral-100 cursor-pointer transition select-none group"
-                >
-                  <span className="text-black font-medium group-hover:translate-x-1 transition-transform">
-                    &gt; {link.label}
-                  </span>
-                  <div className="flex items-center gap-1.5 text-neutral-600 font-bold">
-                    {link.type === 'mail' && copiedEmail && (
-                      <span className="text-green-600 text-[10px] font-bold mr-1">TERSALIN</span>
-                    )}
-                    <span>{link.tag}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Waktu respon rata-rata kurang dari 24 jam kerja.
+            </p>
           </div>
 
-          {/* Yellow Response Time Notice */}
-          <div className="bg-[#ffff00] text-black font-mono text-xs p-3 font-bold border border-black mt-6 leading-relaxed">
-            * RESPON WAKTU RATA-RATA: &lt; 24 JAM KERJA. TERBUKA UNTUK PELUANG KERJA &amp; KOLABORASI PROYEK.
+          {/* Right Column: Contact Form */}
+          <div className="md:col-span-7">
+            <div className="gsap-stagger-item rounded-[2rem] bg-card text-card-foreground p-6 sm:p-10 shadow-[var(--shadow-sm)]">
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                <div>
+                  <label
+                    htmlFor="input-name"
+                    className="block text-sm font-semibold text-foreground mb-2"
+                  >
+                    Nama Lengkap <span className="text-destructive">*</span>
+                  </label>
+                  <input
+                    id="input-name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Nama lengkap Anda"
+                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/25 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="input-email"
+                    className="block text-sm font-semibold text-foreground mb-2"
+                  >
+                    Alamat Email <span className="text-destructive">*</span>
+                  </label>
+                  <input
+                    id="input-email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="email@example.com"
+                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/25 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="input-message"
+                    className="block text-sm font-semibold text-foreground mb-2"
+                  >
+                    Pesan <span className="text-destructive">*</span>
+                  </label>
+                  <textarea
+                    id="input-message"
+                    required
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Tuliskan pesan atau kebutuhan proyek Anda..."
+                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/25 resize-y transition-colors"
+                  />
+                </div>
+
+                {status === 'error' && (
+                  <div
+                    role="alert"
+                    className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm leading-relaxed text-red-200"
+                  >
+                    {statusMessage}
+                  </div>
+                )}
+
+                {status === 'success' && (
+                  <div
+                    role="status"
+                    className="rounded-lg border border-emerald-400 bg-emerald-50 px-4 py-3 text-sm leading-relaxed font-medium text-emerald-950"
+                  >
+                    {statusMessage}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <button
+                    id="btn-kirim-pesan"
+                    type="submit"
+                    disabled={status === 'submitting'}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-white px-10 py-3 text-sm font-semibold text-[#000] hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 transition-all disabled:opacity-60"
+                  >
+                    {status === 'submitting' ? 'Mengirim Pesan...' : 'Kirim Pesan'}
+                  </button>
+
+                  <a
+                    href={`mailto:${HERO_DATA.email}?subject=Diskusi Proyek via Portofolio&body=Halo Febritama,%0D%0A%0D%0ASaya ingin berdiskusi mengenai...`}
+                    className="inline-flex min-h-[44px] items-center text-xs sm:text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground transition-colors"
+                  >
+                    Kirim via aplikasi email
+                  </a>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </div>
