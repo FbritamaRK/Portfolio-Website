@@ -6,11 +6,7 @@ export const HERO_DATA = {
   name: 'FEBRITAMA RAKA QUALITA AKHSANA',
   role: 'Web & Front-End Developer',
   specialization: 'Aksesibilitas Web (WCAG 2.2 Level AA) & Desain UI/UX',
-<<<<<<< HEAD
-  bio: 'Lulusan Informatika Universitas Islam Indonesia (IPK 3.70, Cum Laude) yang berfokus pada front-end & web development. Merancang ulang situs pemerintah daerah hingga memenuhi WCAG 2.2 Level AA dan menaikkan skor aksesibilitasnya memenuhi standar WCAG 2.2. Berpengalaman membangun proyek web, Android, dan game Unity dalam tim serta memiliki visi untuk mengembangkan software yang fungsional, adaptif, dan mudah digunakan semua pengguna.',
-=======
   bio: 'Lulusan S1 Informatika Universitas Islam Indonesia (IPK 3,70, Cum Laude) yang fokus pada front-end dan web development berbasis human-centered. Merancang ulang situs pemerintah daerah hingga memenuhi WCAG 2.2 AA dengan meningkatkan skor aksesibilitas dari 60 menjadi 95, diuji langsung dengan pembaca layar NVDA dan pengguna disabilitas. Berpengalaman dengan React.js, TypeScript, Figma, Kotlin (Android), dan Unity dalam proyek tim. Adaptif, kolaboratif, dan siap berkontribusi di bidang pengembangan, desain, maupun pengujian produk digital.',
->>>>>>> v2
   location: 'Sleman, Daerah Istimewa Yogyakarta 55584',
   email: 'febriraka34@gmail.com',
   phone: '+62 881 2625 922',
@@ -421,12 +417,8 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     title: 'Belajar Dasar Manajemen Proyek',
     issuer: 'Dicoding Indonesia',
     period: 'Nov 2026 – Nov 2029',
-<<<<<<< HEAD
     description:
       'Sertifikat kompetensi yang diterbitkan oleh Dicoding Indonesia atas penguasaan dasar-dasar manajemen proyek, meliputi siklus hidup proyek, perencanaan, dan metodologi pelaksanaannya.',
-=======
-    description: 'Sertifikat kompetensi dasar manajemen proyek dari Dicoding Indonesia.',
->>>>>>> v2
   },
 ];
 

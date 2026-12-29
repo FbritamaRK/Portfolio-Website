@@ -11,33 +11,6 @@ export const ExperienceSection: React.FC = () => {
   const timelineWrapRef = useRef<HTMLDivElement>(null);
   const progressLineRef = useRef<HTMLDivElement>(null);
 
-<<<<<<< HEAD
-  return (
-    <section id="pengalaman" className="border-b-2 border-black px-6 py-8 sm:px-10 sm:py-10 bg-white">
-      {/* Section Header */}
-      <div
-        ref={headerRef}
-        className="animate-on-scroll anim-fade-left flex items-center pb-2 border-b-2 border-black mb-6"
-      >
-        <span className="bg-black text-white px-2 py-0.5 font-mono text-xs sm:text-sm font-bold mr-2.5">
-          05
-        </span>
-        <h2 className="font-mono font-bold text-base sm:text-lg tracking-wider uppercase text-black">
-            PENGALAMAN
-        </h2>
-      </div>
-
-      {/* Experience Cards Stack */}
-      <div ref={listRef} className="space-y-6">
-        {EXPERIENCE_DATA.map((exp, index) => {
-          let badgeClass = '';
-          if (exp.periodStyle === 'highlight') {
-            badgeClass = 'bg-[#ffff00] text-black border border-black';
-          } else if (exp.periodStyle === 'dark') {
-            badgeClass = 'bg-black text-white';
-          } else {
-            badgeClass = 'bg-white text-black border border-black';
-=======
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -48,7 +21,6 @@ export const ExperienceSection: React.FC = () => {
         (context) => {
           if (context.conditions?.reduceMotion || !timelineWrapRef.current || !progressLineRef.current) {
             return;
->>>>>>> v2
           }
 
           gsap.fromTo(

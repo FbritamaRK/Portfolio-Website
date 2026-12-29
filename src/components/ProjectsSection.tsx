@@ -13,7 +13,6 @@ const INITIAL_PROJECT_COUNT = 4;
 
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [modalMode, setModalMode] = useState<'demo' | 'repo'>('demo');
   const [isExpanded, setIsExpanded] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -57,9 +56,8 @@ export const ProjectsSection: React.FC = () => {
     { scope: gridRef, dependencies: [isExpanded] }
   );
 
-  const handleOpenModal = (project: Project, mode: 'demo' | 'repo') => {
+  const handleOpenModal = (project: Project) => {
     setSelectedProject(project);
-    setModalMode(mode);
   };
 
   const displayedProjects = isExpanded
@@ -140,7 +138,7 @@ export const ProjectsSection: React.FC = () => {
                 <button
                   id={`btn-demo-${project.id}`}
                   type="button"
-                  onClick={() => handleOpenModal(project, 'demo')}
+                  onClick={() => handleOpenModal(project)}
                   className={`inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold active:scale-[0.98] transition-all ${
                     idx === 0
                       ? 'bg-foreground text-background hover:opacity-90'
@@ -152,7 +150,7 @@ export const ProjectsSection: React.FC = () => {
                 <button
                   id={`btn-repo-${project.id}`}
                   type="button"
-                  onClick={() => handleOpenModal(project, 'repo')}
+                  onClick={() => handleOpenModal(project)}
                   className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-border bg-card px-4 py-2 text-xs sm:text-sm font-semibold text-foreground hover:bg-secondary active:scale-[0.98] transition-all"
                 >
                   Arsitektur
@@ -211,7 +209,6 @@ export const ProjectsSection: React.FC = () => {
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
-          mode={modalMode}
           onClose={() => setSelectedProject(null)}
         />
       )}
