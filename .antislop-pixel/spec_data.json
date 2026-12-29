@@ -1,0 +1,510 @@
+{
+ "mode": "Link capture",
+ "source": "https://hiartem.com/?ref=onepagelove#inspo",
+ "viewport": "1520x848 CSS px @ dsf 1.25 (full 1520x10098 CSS px)",
+ "page_bg": "#000000",
+ "page_fg": "#000000",
+ "interactive_accents": [
+  [
+   "#0000ee",
+   13
+  ]
+ ],
+ "fonts": [
+  "Instrument Sans Variable (400 700 normal)",
+  "Caveat (600 normal)",
+  "Inter Display (400 normal)",
+  "Inter Display (600 normal)",
+  "Instrument Sans Variable Placeholder (normal normal)",
+  "Inter Display Placeholder (normal normal)"
+ ],
+ "font_stacks": [
+  [
+   "sans-serif",
+   553
+  ],
+  [
+   "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+   72
+  ],
+  [
+   "system-ui",
+   69
+  ],
+  [
+   "\"Instrument Sans Variable\", \"Instrument Sans Variable Placeholder\", sans-serif",
+   11
+  ],
+  [
+   "\"Times New Roman\"",
+   1
+  ],
+  [
+   "Caveat, sans-serif",
+   1
+  ]
+ ],
+ "role_fonts": {
+  "body": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+  "display": "\"Instrument Sans Variable\", \"Instrument Sans Variable Placeholder\", sans-serif"
+ },
+ "role_type": {
+  "h1": {
+   "fontSize": "120px",
+   "lineHeight": "108px"
+  },
+  "h2": {
+   "fontSize": "96px",
+   "lineHeight": "86.4px"
+  },
+  "h3": {
+   "fontSize": "56px",
+   "lineHeight": "50.4px"
+  },
+  "body": {
+   "fontSize": "16px",
+   "lineHeight": "24px"
+  }
+ },
+ "bg_colors": [
+  [
+   "#ffffff",
+   12
+  ],
+  [
+   "rgba(17, 17, 17, 0.01)",
+   9
+  ],
+  [
+   "rgba(0, 0, 0, 0.02)",
+   6
+  ],
+  [
+   "#000000",
+   4
+  ],
+  [
+   "rgba(201, 201, 201, 0.12)",
+   3
+  ],
+  [
+   "rgba(181, 181, 181, 0.05)",
+   2
+  ],
+  [
+   "rgba(201, 201, 201, 0.05)",
+   1
+  ],
+  [
+   "#62ecb5",
+   1
+  ],
+  [
+   "#1395a1",
+   1
+  ],
+  [
+   "#1537b3",
+   1
+  ],
+  [
+   "#4e4e4e",
+   1
+  ],
+  [
+   "#4f4f4f",
+   1
+  ]
+ ],
+ "fg_colors": [
+  [
+   "#000000",
+   29
+  ],
+  [
+   "rgba(255, 255, 255, 0.6)",
+   15
+  ],
+  [
+   "#ffffff",
+   11
+  ],
+  [
+   "rgba(0, 0, 0, 0.5)",
+   8
+  ],
+  [
+   "rgba(0, 0, 0, 0.4)",
+   5
+  ],
+  [
+   "rgba(0, 0, 0, 0.6)",
+   5
+  ],
+  [
+   "rgba(255, 255, 255, 0.5)",
+   1
+  ]
+ ],
+ "border_colors": [],
+ "type_scale": [
+  [
+   [
+    "p",
+    "16px",
+    "400",
+    "24px",
+    "-0.16px"
+   ],
+   11
+  ],
+  [
+   [
+    "p",
+    "20px",
+    "600",
+    "24px",
+    "-0.4px"
+   ],
+   11
+  ],
+  [
+   [
+    "p",
+    "18px",
+    "400",
+    "25.2px",
+    "-0.18px"
+   ],
+   8
+  ],
+  [
+   [
+    "p",
+    "18px",
+    "400",
+    "27px",
+    "-0.18px"
+   ],
+   5
+  ],
+  [
+   [
+    "p",
+    "20px",
+    "600",
+    "28px",
+    "-0.2px"
+   ],
+   5
+  ],
+  [
+   [
+    "p",
+    "14px",
+    "400",
+    "21px",
+    "-0.14px"
+   ],
+   5
+  ],
+  [
+   [
+    "p",
+    "18px",
+    "600",
+    "21.6px",
+    "-0.36px"
+   ],
+   4
+  ],
+  [
+   [
+    "p",
+    "18px",
+    "400",
+    "25.2px",
+    "normal"
+   ],
+   4
+  ],
+  [
+   [
+    "p",
+    "16px",
+    "600",
+    "24px",
+    "-0.16px"
+   ],
+   4
+  ],
+  [
+   [
+    "h3",
+    "56px",
+    "400",
+    "50.4px",
+    "-1.68px"
+   ],
+   3
+  ],
+  [
+   [
+    "h3",
+    "48px",
+    "400",
+    "57.6px",
+    "-1.44px"
+   ],
+   3
+  ],
+  [
+   [
+    "h2",
+    "96px",
+    "400",
+    "86.4px",
+    "-2.88px"
+   ],
+   2
+  ],
+  [
+   [
+    "span",
+    "20px",
+    "600",
+    "24px",
+    "-0.4px"
+   ],
+   2
+  ],
+  [
+   [
+    "h1",
+    "120px",
+    "400",
+    "108px",
+    "-2.4px"
+   ],
+   1
+  ]
+ ],
+ "radii": [
+  [
+   "8px",
+   58
+  ],
+  [
+   "12px",
+   21
+  ],
+  [
+   "40px",
+   15
+  ],
+  [
+   "6px",
+   6
+  ],
+  [
+   "24px",
+   5
+  ],
+  [
+   "20.47px",
+   3
+  ],
+  [
+   "2.74px",
+   3
+  ],
+  [
+   "2.1px",
+   3
+  ]
+ ],
+ "shadows": [
+  [
+   "rgb(255, 255, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 6px 8px 0px",
+   18
+  ],
+  [
+   "rgba(0, 0, 0, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.06) 0px 4px 4px 0px",
+   6
+  ],
+  [
+   "rgba(0, 0, 0, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.06) 3px 5px 5px 0px",
+   5
+  ],
+  [
+   "rgba(0, 0, 0, 0.15) 0px 13px 16px 0px",
+   3
+  ],
+  [
+   "rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.12) 0px 2px 4px 0px",
+   3
+  ],
+  [
+   "rgba(255, 255, 255, 0.6) 0px 1.4px 1.05px 0px inset",
+   3
+  ]
+ ],
+ "gaps": [
+  [
+   "10px",
+   54
+  ],
+  [
+   "12px",
+   11
+  ],
+  [
+   "20px",
+   9
+  ],
+  [
+   "24px",
+   7
+  ],
+  [
+   "40px",
+   7
+  ],
+  [
+   "16px",
+   4
+  ],
+  [
+   "64px",
+   2
+  ],
+  [
+   "32px",
+   2
+  ]
+ ],
+ "states": [],
+ "motion": [],
+ "css_tokens": [
+  [
+   "--color-bg",
+   "#000000"
+  ],
+  [
+   "--color-surface-1",
+   "#ffffff"
+  ],
+  [
+   "--color-surface-2",
+   "rgba(17, 17, 17, 0.01)"
+  ],
+  [
+   "--color-surface-3",
+   "rgba(0, 0, 0, 0.02)"
+  ],
+  [
+   "--color-surface-4",
+   "rgba(201, 201, 201, 0.12)"
+  ],
+  [
+   "--color-surface-5",
+   "rgba(181, 181, 181, 0.05)"
+  ],
+  [
+   "--color-text",
+   "#000000"
+  ],
+  [
+   "--color-text-2",
+   "rgba(255, 255, 255, 0.6)"
+  ],
+  [
+   "--color-text-3",
+   "#ffffff"
+  ],
+  [
+   "--color-text-4",
+   "rgba(0, 0, 0, 0.5)"
+  ],
+  [
+   "--color-accent",
+   "#0000ee"
+  ],
+  [
+   "--font-body",
+   "\"Inter Display\", \"Inter Display Placeholder\", sans-serif"
+  ],
+  [
+   "--font-display",
+   "\"Instrument Sans Variable\", \"Instrument Sans Variable Placeholder\", sans-serif"
+  ],
+  [
+   "--text-h1",
+   "120px"
+  ],
+  [
+   "--text-h2",
+   "96px"
+  ],
+  [
+   "--text-h3",
+   "56px"
+  ],
+  [
+   "--text-body",
+   "16px"
+  ],
+  [
+   "--leading-body",
+   "24px"
+  ],
+  [
+   "--radius-sm",
+   "2.1px"
+  ],
+  [
+   "--radius-md",
+   "2.74px"
+  ],
+  [
+   "--radius-lg",
+   "6px"
+  ],
+  [
+   "--radius-xl",
+   "8px"
+  ],
+  [
+   "--space-gap-1",
+   "10px"
+  ],
+  [
+   "--space-gap-2",
+   "12px"
+  ],
+  [
+   "--space-gap-3",
+   "16px"
+  ],
+  [
+   "--space-gap-4",
+   "20px"
+  ],
+  [
+   "--space-gap-5",
+   "24px"
+  ],
+  [
+   "--shadow-1",
+   "rgb(255, 255, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 6px 8px 0px"
+  ],
+  [
+   "--shadow-2",
+   "rgba(0, 0, 0, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.06) 0px 4px 4px 0px"
+  ],
+  [
+   "--shadow-3",
+   "rgba(0, 0, 0, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.06) 3px 5px 5px 0px"
+  ]
+ ]
+}

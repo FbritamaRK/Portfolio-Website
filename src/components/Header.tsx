@@ -1,92 +1,168 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { HERO_DATA } from '../data/portfolioData';
 
 interface HeaderProps {
   onNavigate: (sectionId: string) => void;
+  activeSection?: string;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
+const NAV_ITEMS = [
+  { label: 'Tentang', target: 'tentang' },
+  { label: 'Keahlian', target: 'keahlian' },
+  { label: 'Proyek', target: 'proyek' },
+  { label: 'Pengalaman', target: 'pengalaman' },
+  { label: 'Sertifikasi', target: 'sertifikasi' },
+];
+
+export const Header: React.FC<HeaderProps> = ({ onNavigate, activeSection = 'hero' }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navItems = [
-    { label: 'TENTANG', target: 'tentang' },
-    { label: 'PENDIDIKAN', target: 'pendidikan' },
-    { label: 'KEAHLIAN', target: 'keahlian' },
-    { label: 'PROYEK', target: 'proyek' },
-    { label: 'PENGALAMAN', target: 'pengalaman' },
-  ];
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
-  const handleNavClick = (target: string) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
+    e.preventDefault();
     onNavigate(target);
     setMobileMenuOpen(false);
   };
 
   return (
-    <header className="border-b-2 border-black bg-white sticky top-0 z-40">
-      <div className="flex justify-between items-stretch">
-        {/* Brand Logo Box */}
-        <div
-          onClick={() => handleNavClick('hero')}
-          className="border-r-2 border-black px-4 sm:px-6 py-3 font-mono font-bold text-xs sm:text-sm tracking-wider flex items-center cursor-pointer select-none hover:bg-neutral-50 transition"
-          id="nav-logo"
-        >
-          <span>FEBRITAMA.DEV</span>
+    <header className="dark sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur-sm text-foreground print:hidden">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+        {/* Left: Compact Navigation Cluster */}
+        <div className="flex items-center gap-6">
+          <a
+            id="nav-logo"
+            href="#hero"
+            onClick={(e) => handleLinkClick(e, 'hero')}
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold tracking-tight text-foreground no-underline hover:text-[#62ecb5] transition-colors"
+          >
+            <span className="inline-block h-2 w-2 rounded-full bg-[#62ecb5]" aria-hidden="true" />
+            <span>Febritama</span>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-1" aria-label="Navigasi Utama">
+            {NAV_ITEMS.map((item) => {
+              const isCurrent =
+                activeSection === item.target ||
+                (item.target === 'pengalaman' && activeSection === 'pendidikan');
+              return (
+                <a
+                  key={item.target}
+                  id={`nav-link-${item.target}`}
+                  href={`#${item.target}`}
+                  aria-current={isCurrent ? 'location' : undefined}
+                  onClick={(e) => handleLinkClick(e, item.target)}
+                  className={`inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors no-underline ${
+                    isCurrent
+                      ? 'bg-secondary text-[#62ecb5]'
+                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
         </div>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-stretch font-mono text-xs font-bold tracking-wider" aria-label="Main Navigation">
-          {navItems.map((item) => (
-            <button
-              key={item.target}
-              id={`nav-link-${item.target}`}
-              onClick={() => handleNavClick(item.target)}
-              className="border-l-2 border-black px-4 lg:px-5 py-3.5 hover:bg-neutral-100 transition flex items-center cursor-pointer uppercase"
-            >
-              {item.label}
-            </button>
-          ))}
-          {/* KONTAK Button with solid black background */}
-          <button
+        {/* Right: Quick Links & Primary Action */}
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href={HERO_DATA.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors no-underline"
+          >
+            GitHub
+          </a>
+          <a
+            href={HERO_DATA.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors no-underline"
+          >
+            LinkedIn
+          </a>
+          <a
             id="nav-link-kontak"
-            onClick={() => handleNavClick('kontak')}
-            className="border-l-2 border-black bg-black text-white px-5 lg:px-6 py-3.5 hover:bg-neutral-800 transition flex items-center cursor-pointer uppercase"
+            href="#kontak"
+            aria-current={activeSection === 'kontak' ? 'location' : undefined}
+            onClick={(e) => handleLinkClick(e, 'kontak')}
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-foreground px-4 py-2 text-xs font-semibold text-background hover:bg-[#62ecb5] hover:text-black active:scale-[0.98] transition-all no-underline"
           >
-            KONTAK
-          </button>
-        </nav>
-
-        {/* Mobile Hamburger Toggle */}
-        <div className="flex md:hidden items-stretch border-l-2 border-black">
-          <button
-            id="mobile-menu-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="px-3.5 py-2.5 flex items-center justify-center hover:bg-neutral-100 text-black"
-            aria-label="Buka Menu"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            Hubungi Saya
+          </a>
         </div>
+
+        {/* Mobile Toggle */}
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav"
+          aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+          className="inline-flex md:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border text-foreground hover:bg-secondary transition-colors"
+        >
+          {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+        </button>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Scroll Progress Track */}
+      <div className="h-[2px] w-full bg-border/40 overflow-hidden" aria-hidden="true">
+        <div className="scroll-progress-bar h-full w-full origin-left bg-gradient-to-r from-[#1537b3] via-[#1395a1] to-[#62ecb5] scale-x-0 will-change-transform" />
+      </div>
+
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t-2 border-black bg-white flex flex-col font-mono text-xs font-bold divide-y-2 divide-black">
-          {navItems.map((item) => (
-            <button
+        <nav
+          id="mobile-nav"
+          aria-label="Navigasi Mobile"
+          className="md:hidden border-t border-border bg-background px-4 py-3 flex flex-col gap-1"
+        >
+          {NAV_ITEMS.map((item) => (
+            <a
               key={item.target}
-              onClick={() => handleNavClick(item.target)}
-              className="px-5 py-3 text-left hover:bg-neutral-100 transition"
+              href={`#${item.target}`}
+              onClick={(e) => handleLinkClick(e, item.target)}
+              className={`flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors no-underline ${
+                activeSection === item.target
+                  ? 'bg-secondary text-[#62ecb5]'
+                  : 'text-foreground/85 hover:bg-secondary hover:text-foreground'
+              }`}
             >
-              &gt; {item.label}
-            </button>
+              {item.label}
+            </a>
           ))}
-          <button
-            onClick={() => handleNavClick('kontak')}
-            className="px-5 py-3 text-left bg-black text-white hover:bg-neutral-800 transition"
+          <a
+            href="#pendidikan"
+            onClick={(e) => handleLinkClick(e, 'pendidikan')}
+            className={`flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors no-underline ${
+              activeSection === 'pendidikan'
+                ? 'bg-secondary text-[#62ecb5]'
+                : 'text-foreground/85 hover:bg-secondary hover:text-foreground'
+            }`}
           >
-            &gt; KONTAK SAYA
-          </button>
-        </div>
+            Pendidikan
+          </a>
+          <a
+            href="#kontak"
+            onClick={(e) => handleLinkClick(e, 'kontak')}
+            className="mt-1 flex min-h-[44px] items-center justify-center rounded-lg bg-foreground px-4 py-2.5 text-sm font-semibold text-background hover:bg-[#62ecb5] hover:text-black transition-colors no-underline"
+          >
+            Hubungi Saya
+          </a>
+        </nav>
       )}
     </header>
   );

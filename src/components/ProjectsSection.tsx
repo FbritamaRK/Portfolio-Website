@@ -1,19 +1,61 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { Project } from '../types';
 import { ProjectModal } from './ProjectModal';
-import { useScrollAnimation, useStaggerAnimation } from '../hooks/useScrollAnimation';
 import { ChevronDown, ChevronUp, ExternalLink, FolderGit2 } from 'lucide-react';
 
-const INITIAL_PROJECT_COUNT = 3;
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const INITIAL_PROJECT_COUNT = 4;
 
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [modalMode, setModalMode] = useState<'demo' | 'repo'>('demo');
   const [isExpanded, setIsExpanded] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
 
-  const headerRef = useScrollAnimation<HTMLDivElement>({ threshold: 0.2 });
-  const gridRef = useStaggerAnimation<HTMLDivElement>({ staggerMs: 100 }, [isExpanded]);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [isExpanded]);
+
+  useGSAP(
+    () => {
+      if (!isExpanded) return;
+      const mm = gsap.matchMedia();
+      mm.add(
+        {
+          reduceMotion: '(prefers-reduced-motion: reduce)',
+        },
+        (context) => {
+          if (context.conditions?.reduceMotion) return;
+          const extraCards = gsap.utils.toArray<HTMLElement>('.project-card-extra');
+          if (extraCards.length > 0) {
+            gsap.fromTo(
+              extraCards,
+              { y: 24, scale: 0.97, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.5,
+                stagger: 0.09,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+              }
+            );
+          }
+        }
+      );
+      return () => mm.revert();
+    },
+    { scope: gridRef, dependencies: [isExpanded] }
+  );
 
   const handleOpenModal = (project: Project, mode: 'demo' | 'repo') => {
     setSelectedProject(project);
@@ -28,126 +70,117 @@ export const ProjectsSection: React.FC = () => {
   const hasMore = remainingCount > 0;
 
   return (
-    <section id="proyek" className="border-b-2 border-black px-6 py-8 sm:px-10 sm:py-10 bg-white">
-      {/* Section Header */}
-      <div
-        ref={headerRef}
-        className="animate-on-scroll anim-fade-left flex items-center pb-2 border-b-2 border-black mb-6"
-      >
-        <span className="bg-black text-white px-2 py-0.5 font-mono text-xs sm:text-sm font-bold mr-2.5">
-          04
-        </span>
-        <h2 className="font-mono font-bold text-base sm:text-lg tracking-wider uppercase text-black">
-          DAFTAR PROYEK
-        </h2>
-      </div>
-
-      {/* 3-Column Horizontal Projects Grid */}
-      <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {displayedProjects.map((project) => (
-          <div
-            key={project.id}
-            id={`project-card-${project.id}`}
-            className="animate-on-scroll anim-scale-in border-2 border-black p-4 sm:p-5 flex flex-col justify-between bg-white hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all duration-150"
-          >
-            <div>
-              {/* Project Badge & Subtitle */}
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="bg-[#0026e6] text-white font-mono text-[11px] px-2 py-0.5 font-bold uppercase tracking-wider inline-block">
-                  {project.tag}
-                </span>
-                {project.subtitle && (
-                  <span className="font-mono text-[10px] text-neutral-600 font-bold uppercase border-b border-neutral-300">
-                    {project.subtitle}
-                  </span>
-                )}
-              </div>
-
-              {/* Title */}
-              <h3 className="font-mono font-bold text-sm sm:text-base text-black mb-2 leading-snug">
-                {project.title}
-              </h3>
-
-              {/* Description */}
-              <p className="font-mono text-xs leading-relaxed text-neutral-800 mb-3">
-                {project.description}
-              </p>
-
-              {/* Highlights Preview */}
-              {project.highlights && project.highlights.length > 0 && (
-                <ul className="mb-3 space-y-1 font-mono text-[11px] text-neutral-700 border-l-2 border-black pl-2.5 py-1 bg-neutral-50">
-                  {project.highlights.slice(0, 2).map((hl, idx) => (
-                    <li key={idx} className="line-clamp-2">
-                      • {hl}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {/* Tech Stack Badges */}
-              <div className="flex flex-wrap gap-1.5 mb-5">
-                {project.techStack.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="border border-black px-1.5 py-0.5 text-[10px] font-mono font-medium text-black bg-white"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col gap-2 mt-auto pt-3 border-t border-neutral-200">
-              <button
-                id={`btn-demo-${project.id}`}
-                onClick={() => handleOpenModal(project, 'demo')}
-                className="w-full bg-black text-white py-2 px-3 text-xs font-mono font-bold tracking-wider hover:bg-neutral-800 transition flex items-center justify-center gap-1.5 border-2 border-black cursor-pointer"
-              >
-                <span>DETAIL &amp; DEMO</span>
-                <span>↗</span>
-              </button>
-              <button
-                id={`btn-repo-${project.id}`}
-                onClick={() => handleOpenModal(project, 'repo')}
-                className="w-full bg-white text-black py-2 px-3 text-xs font-mono font-bold tracking-wider hover:bg-neutral-100 transition flex items-center justify-center border-2 border-black cursor-pointer"
-              >
-                ARSITEKTUR &amp; KODE
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Action / View More Projects Bar */}
-      <div className="mt-8 pt-6 border-t-2 border-black flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-neutral-50 p-4 sm:p-5 border-2">
-        <div className="font-mono text-xs sm:text-sm">
-          <div className="flex items-center gap-2 font-bold text-black uppercase">
-            <span className="w-2.5 h-2.5 bg-[#0026e6] inline-block" />
-            <span>
-              MENAMPILKAN {displayedProjects.length} DARI {PROJECTS_DATA.length} PROYEK
-            </span>
-          </div>
-          <p className="text-neutral-600 text-[11px] sm:text-xs mt-1">
-            {isExpanded
-              ? 'Seluruh proyek unggulan telah ditampilkan pada daftar di atas.'
-              : `Tersedia ${remainingCount} proyek unggulan lainnya yang siap dieksplorasi.`}
+    <section id="proyek" className="bg-background text-foreground py-16 sm:py-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="mx-auto max-w-3xl mb-12 pb-6 relative">
+          <span className="gsap-reveal inline-flex items-center rounded-md border border-border bg-accent px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-accent-foreground mb-4">
+            03 &middot; Karya Terpilih
+          </span>
+          <h2 className="gsap-reveal font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.12] text-foreground">
+            Proyek yang pernah dibangun
+          </h2>
+          <p className="gsap-reveal mt-4 max-w-[58ch] text-base sm:text-[17px] leading-[1.7] text-muted-foreground">
+            Menampilkan {displayedProjects.length} dari {PROJECTS_DATA.length} proyek terpilih lintas pengembangan web, mobile Android, dan game Unity.
           </p>
+          <div
+            className="gsap-rule-draw absolute bottom-0 left-0 right-0 h-px bg-border"
+            aria-hidden="true"
+          />
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        {/* 2-Column Showcase Grid */}
+        <div ref={gridRef} className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {displayedProjects.map((project, idx) => (
+            <article
+              key={project.id}
+              id={`project-card-${project.id}`}
+              className={`${
+                idx >= INITIAL_PROJECT_COUNT ? 'project-card-extra' : 'gsap-stagger-item'
+              } group flex flex-col justify-between rounded-xl border border-border bg-card text-card-foreground p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-sm)]`}
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold text-accent-foreground whitespace-nowrap shrink-0">
+                    {project.tag}
+                  </span>
+                  {project.subtitle && (
+                    <span className="text-xs leading-snug text-muted-foreground">
+                      {project.subtitle}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="mt-3.5 font-display text-xl font-bold tracking-[-0.015em] leading-snug text-foreground">
+                  {project.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-[1.7] text-muted-foreground">
+                  {project.description}
+                </p>
+
+                {project.metrics && (
+                  <p className="mt-4 rounded-lg border border-border bg-muted px-3.5 py-2.5 text-xs leading-relaxed font-medium text-foreground">
+                    {project.metrics}
+                  </p>
+                )}
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {project.techStack.slice(0, 4).map((tech, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="rounded-md border border-border bg-secondary px-2.5 py-1 text-[11px] font-medium text-secondary-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-wrap gap-2.5 border-t border-border pt-5">
+                <button
+                  id={`btn-demo-${project.id}`}
+                  type="button"
+                  onClick={() => handleOpenModal(project, 'demo')}
+                  className={`inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold active:scale-[0.98] transition-all ${
+                    idx === 0
+                      ? 'bg-foreground text-background hover:opacity-90'
+                      : 'bg-secondary border border-border text-secondary-foreground hover:bg-accent hover:text-accent-foreground'
+                  }`}
+                >
+                  Lihat Detail &amp; Demo
+                </button>
+                <button
+                  id={`btn-repo-${project.id}`}
+                  type="button"
+                  onClick={() => handleOpenModal(project, 'repo')}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-border bg-card px-4 py-2 text-xs sm:text-sm font-semibold text-foreground hover:bg-secondary active:scale-[0.98] transition-all"
+                >
+                  Arsitektur
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Expand & GitHub Row */}
+        <div className="gsap-reveal mt-10 flex flex-wrap items-center justify-between gap-3">
           {hasMore && (
             <button
               id="btn-lihat-proyek-lainnya"
+              type="button"
               onClick={() => setIsExpanded(!isExpanded)}
-              className="bg-black text-white hover:bg-neutral-800 border-2 border-black py-2.5 px-4 text-xs font-mono font-bold tracking-wider flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-foreground px-5 py-2.5 text-sm font-semibold text-background hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               <span>
                 {isExpanded
-                  ? 'TUTUP PROYEK LAINNYA'
-                  : `LIHAT PROYEK LAINNYA (+${remainingCount})`}
+                  ? 'Tampilkan Lebih Sedikit'
+                  : `Lihat Proyek Lainnya (+${remainingCount})`}
               </span>
-              {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              {isExpanded ? (
+                <ChevronUp size={16} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={16} aria-hidden="true" />
+              )}
             </button>
           )}
 
@@ -155,17 +188,26 @@ export const ProjectsSection: React.FC = () => {
             id="btn-github-repositories"
             href="https://github.com/FbritamaRK?tab=repositories"
             target="_blank"
-            rel="noreferrer"
-            className="bg-white text-black hover:bg-neutral-100 border-2 border-black py-2.5 px-4 text-xs font-mono font-bold tracking-wider flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer no-underline"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary hover:-translate-y-0.5 active:translate-y-0 transition-all no-underline"
           >
-            <FolderGit2 size={16} />
-            <span>SEMUA REPOSITORI GITHUB</span>
-            <ExternalLink size={14} />
+            <FolderGit2 size={16} aria-hidden="true" />
+            <span>Semua Repositori GitHub</span>
+            <ExternalLink size={14} aria-hidden="true" />
           </a>
+        </div>
+
+        {/* Scrubbed Highlight Thesis Callout Card */}
+        <div className="gsap-scrub-card mx-auto mt-16 max-w-2xl rounded-xl border border-border bg-card text-card-foreground p-7 sm:p-9 shadow-[var(--shadow-sm)] will-change-transform">
+          <p className="text-base sm:text-[18px] font-medium leading-[1.7] text-foreground">
+            &ldquo;Perancangan ulang situs perizinan dan investasi DPMPTSP Kab. Gunungkidul menaikkan skor aksesibilitas dari 2-4/10 menjadi 9-10/10 (60 &rarr; 95) setelah memperbaiki 40+ isu berbasis WCAG 2.2 Level AA serta diuji langsung bersama pengguna penyandang disabilitas.&rdquo;
+          </p>
+          <p className="mt-5 text-xs sm:text-sm font-medium text-muted-foreground">
+            Proyek Tugas Akhir S1 Informatika UII &middot; Metode Design Science Research
+          </p>
         </div>
       </div>
 
-      {/* Interactive Project Modal */}
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
