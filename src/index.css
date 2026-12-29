@@ -1,27 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500;700&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.9700 0.0029 264.5420);
-  --foreground: oklch(0.1801 0.0191 255.7673);
-  --card: oklch(1.0000 0 0);
-  --card-foreground: oklch(0.1801 0.0191 255.7673);
+  --background: #ffffff;
+  --foreground: #1f1f1f;
+  --card: #f7f7f7;
+  --card-foreground: #1f1f1f;
   --popover: oklch(1.0000 0 0);
   --popover-foreground: oklch(0.1801 0.0191 255.7673);
-  --primary: oklch(0.6007 0.1903 257.9419);
+  --primary: #234fa6;
   --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.9394 0.0046 258.3251);
+  --secondary: #f7f7f7;
   --secondary-foreground: oklch(0.2786 0.0211 257.2774);
   --muted: oklch(0.9504 0.0042 236.4983);
-  --muted-foreground: oklch(0.4789 0.0204 256.3497);
-  --accent: oklch(0.9209 0.0294 257.7666);
-  --accent-foreground: oklch(0.3232 0.1376 260.7577);
+  --muted-foreground: #5f5f61;
+  --accent: #f7f7f7;
+  --accent-foreground: #234fa6;
   --destructive: oklch(0.6207 0.2203 24.8903);
   --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.8994 0.0064 255.4779);
+  --border: #e2e2e4;
   --input: oklch(0.9205 0.0052 247.8807);
-  --ring: oklch(0.6007 0.1903 257.9419);
+  --ring: #234fa6;
   --chart-1: oklch(0.6007 0.1903 257.9419);
   --chart-2: oklch(0.6369 0.1247 171.0112);
   --chart-3: oklch(0.5495 0.2003 300.1164);
@@ -35,11 +36,11 @@
   --sidebar-accent-foreground: oklch(0.3232 0.1376 260.7577);
   --sidebar-border: oklch(0.8994 0.0064 255.4779);
   --sidebar-ring: oklch(0.6007 0.1903 257.9419);
-  --font-display: 'Expose', sans-serif;
-  --font-sans: 'Bespoke Sans', sans-serif;
+  --font-display: 'DM Sans', sans-serif;
+  --font-sans: 'Inter', sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --radius: 1.5rem;
+  --radius: 20px;
   --shadow-x: 0px;
   --shadow-y: 2px;
   --shadow-blur: 28px;
@@ -59,25 +60,25 @@
 }
 
 .dark {
-  --background: oklch(0.1492 0.0093 263.9667);
+  --background: #000000;
   --foreground: oklch(0.9602 0.0034 247.8587);
-  --card: oklch(0.1993 0.0111 260.6610);
+  --card: #191c1f;
   --card-foreground: oklch(0.9602 0.0034 247.8587);
   --popover: oklch(0.2298 0.0107 260.6838);
   --popover-foreground: oklch(0.9602 0.0034 247.8587);
-  --primary: oklch(0.6496 0.1885 257.7207);
+  --primary: #6fa0ff;
   --primary-foreground: oklch(0.1205 0.0097 252.8876);
-  --secondary: oklch(0.2411 0.0097 248.2290);
+  --secondary: #1a1a1a;
   --secondary-foreground: oklch(0.9008 0.0105 247.9427);
   --muted: oklch(0.2207 0.0091 255.6084);
-  --muted-foreground: oklch(0.6806 0.0194 245.5027);
+  --muted-foreground: #c9c9cd;
   --accent: oklch(0.6738 0.1748 256.0028);
-  --accent-foreground: oklch(0.8435 0.0803 251.0277);
+  --accent-foreground: #6fa0ff;
   --destructive: oklch(0.6789 0.2096 21.9475);
   --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.2800 0.0102 260.7048);
+  --border: #303336;
   --input: oklch(0.2800 0.0102 260.7048);
-  --ring: oklch(0.6496 0.1885 257.7207);
+  --ring: #6fa0ff;
   --chart-1: oklch(0.6496 0.1885 257.7207);
   --chart-2: oklch(0.6943 0.1346 171.9868);
   --chart-3: oklch(0.6203 0.1997 300.1454);
@@ -91,11 +92,11 @@
   --sidebar-accent-foreground: oklch(0.8435 0.0803 251.0277);
   --sidebar-border: oklch(0.2594 0.0104 260.6979);
   --sidebar-ring: oklch(0.6496 0.1885 257.7207);
-  --font-display: 'Expose', sans-serif;
-  --font-sans: 'Bespoke Sans', sans-serif;
+  --font-display: 'DM Sans', sans-serif;
+  --font-sans: 'Inter', sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --radius: 1.5rem;
+  --radius: 20px;
   --shadow-x: 0px;
   --shadow-y: 4px;
   --shadow-blur: 40px;
@@ -172,19 +173,19 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Bespoke Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Expose', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     text-wrap: balance;
   }
 
@@ -223,23 +224,14 @@
   }
 }
 
-/* Attached atmospheric horizon transitions (colors preserved untouched) */
-.horizon-dark-to-light {
-  background:
-    radial-gradient(120% 90% at 50% 62%, rgba(98, 236, 181, 0.72) 0%, rgba(19, 149, 161, 0.55) 28%, rgba(21, 55, 179, 0.42) 52%, rgba(0, 0, 0, 0) 78%),
-    linear-gradient(180deg, oklch(0.1492 0.0093 263.9667) 0%, #061428 28%, #0f4e5c 52%, #9feede 78%, oklch(0.9700 0.0029 264.5420) 100%);
-}
+.horizon-light-to-dark { background: #f5f7ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%230b1230' d='M0 80C240 0 480 160 720 80S1200 0 1440 80V160H0Z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+.horizon-dark-to-light { background: #0b1230 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%23f5f7ff' d='M0 80C240 0 480 160 720 80S1200 0 1440 80V160H0Z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+.horizon-footer-glow { background: #62ecb5; }
 
-.horizon-light-to-dark {
-  background:
-    radial-gradient(115% 85% at 50% 42%, rgba(98, 236, 181, 0.65) 0%, rgba(19, 149, 161, 0.5) 30%, rgba(21, 55, 179, 0.42) 54%, rgba(0, 0, 0, 0) 78%),
-    linear-gradient(180deg, oklch(0.9700 0.0029 264.5420) 0%, #aaf0df 24%, #0f4e5c 50%, #061428 74%, oklch(0.1492 0.0093 263.9667) 100%);
-}
-
-.horizon-footer-glow {
-  background:
-    radial-gradient(110% 100% at 50% 100%, rgba(98, 236, 181, 0.92) 0%, rgba(19, 149, 161, 0.42) 45%, rgba(255, 255, 255, 0) 82%),
-    linear-gradient(180deg, oklch(0.9700 0.0029 264.5420) 0%, #f1fdf8 55%, #b2f7dc 100%);
+.hero-grid-bg {
+  background-color: #0b1230;
+  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -262,3 +254,22 @@
     color: #000000;
   }
 }
+
+/* Sorotan mengikuti kursor */
+#proyek article, #sertifikasi article { position: relative; }
+#proyek article::after, #sertifikasi article::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(111,160,255,.2), transparent 70%);
+}
+#proyek article:hover::after, #sertifikasi article:hover::after { opacity: 1; }
+
+/* Gaya Revolut: pergantian bab hitam-putih yang tegas, judul berbobot 500 */
+.horizon-light-to-dark, .horizon-dark-to-light { display: none; }
+.horizon-footer-glow { background: #191c1f; }
+h1, h2, h3, .font-display { font-weight: 500; letter-spacing: -0.015em; }
+#proyek article.bg-black button:first-of-type { background: #fff; color: #000; }
+
+/* Menu transparan di atas latar biru */
+header.nav-top #nav-logo > span:first-child { background: #fff; }
+header.nav-top #nav-logo:hover { color: #fff; }
+header.nav-top > div[aria-hidden="true"] { opacity: 0; }

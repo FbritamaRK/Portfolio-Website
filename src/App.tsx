@@ -8,16 +8,15 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { useGSAP } from '@gsap/react';
+import { AboutSection, EducationSection, SkillsSection, ProjectsSection, ExperienceSection } from './components/Sections';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { AboutSection } from './components/AboutSection';
-import { EducationSection } from './components/EducationSection';
-import { SkillsSection } from './components/SkillsSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { ExperienceSection } from './components/ExperienceSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { CvModal } from './components/CvModal';
+import { useSmoothScroll, smoothTo, VelocityBand } from './components/fx';
+import { Highlights } from './components/Highlights';
+
+const CvModal = React.lazy(() => import('./components/CvModal').then((m) => ({ default: m.CvModal })));
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin);
 
@@ -36,34 +35,15 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const appRef = useRef<HTMLDivElement>(null);
 
+  useSmoothScroll();
+
   const scrollToSection = (sectionId: string) => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (sectionId === 'hero') {
-      gsap.to(window, {
-        duration: reduceMotion ? 0 : 0.75,
-        scrollTo: { y: 0 },
-        ease: 'power3.inOut',
-      });
-      return;
-    }
+    if (sectionId === 'hero') return smoothTo(0);
     const element = document.getElementById(sectionId);
-    if (element) {
-      gsap.to(window, {
-        duration: reduceMotion ? 0 : 0.85,
-        scrollTo: { y: element, offsetY: 68 },
-        ease: 'power3.inOut',
-      });
-    }
+    if (element) smoothTo(element, -80);
   };
 
-  const scrollToTop = () => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    gsap.to(window, {
-      duration: reduceMotion ? 0 : 0.85,
-      scrollTo: { y: 0 },
-      ease: 'power3.inOut',
-    });
-  };
+  const scrollToTop = () => smoothTo(0);
 
   useGSAP(
     () => {
@@ -188,24 +168,6 @@ export default function App() {
             );
           });
 
-          // Atmospheric horizon gradient parallax on scroll
-          const horizons = gsap.utils.toArray<HTMLElement>('.horizon-parallax');
-          horizons.forEach((band) => {
-            gsap.fromTo(
-              band,
-              { backgroundPosition: '50% 25%' },
-              {
-                backgroundPosition: '50% 75%',
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: band,
-                  start: 'top bottom',
-                  end: 'bottom top',
-                  scrub: true,
-                },
-              }
-            );
-          });
         }
       );
 
@@ -237,11 +199,8 @@ export default function App() {
           onDownloadCvClick={() => setIsCvModalOpen(true)}
         />
 
-        {/* Atmospheric Horizon: Dark -> Light */}
-        <div
-          className="horizon-dark-to-light horizon-parallax h-24 sm:h-36 w-full pointer-events-none"
-          aria-hidden="true"
-        />
+        <VelocityBand />
+        <Highlights />
 
         {/* Light Editorial Band: About, Skills, Projects */}
         <div className="bg-background text-foreground">
@@ -250,23 +209,11 @@ export default function App() {
           <ProjectsSection />
         </div>
 
-        {/* Atmospheric Horizon: Light -> Dark */}
-        <div
-          className="horizon-light-to-dark horizon-parallax h-24 sm:h-36 w-full pointer-events-none"
-          aria-hidden="true"
-        />
-
         {/* Dark Narrative Band: Education, Experience, Certifications */}
         <div className="dark bg-background text-foreground">
           <EducationSection />
           <ExperienceSection />
         </div>
-
-        {/* Atmospheric Horizon: Dark -> Light */}
-        <div
-          className="horizon-dark-to-light horizon-parallax h-20 sm:h-28 w-full pointer-events-none"
-          aria-hidden="true"
-        />
 
         {/* Light Contact & Mint Horizon Footer */}
         <div className="bg-background text-foreground">
@@ -276,7 +223,11 @@ export default function App() {
 
       <Footer onBackToTop={scrollToTop} />
 
-      {isCvModalOpen && <CvModal onClose={() => setIsCvModalOpen(false)} />}
+      {isCvModalOpen && (
+        <React.Suspense fallback={null}>
+          <CvModal onClose={() => setIsCvModalOpen(false)} />
+        </React.Suspense>
+      )}
     </div>
   );
 }

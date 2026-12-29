@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Download, Printer, Copy, Check } from 'lucide-react';
+import { X, ExternalLink, Printer, Copy, Check } from 'lucide-react';
 import {
   HERO_DATA,
   SKILLS_DATA,
@@ -42,18 +42,6 @@ export const CvModal: React.FC<CvModalProps> = ({ onClose }) => {
     await copyToClipboard(cvPlainText);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleDownloadFile = () => {
-    const element = document.createElement('a');
-    const file = new Blob([cvPlainText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(file);
-    element.href = url;
-    element.download = 'CV_FEBRITAMA_RAKA_QUALITA_AKHSANA.txt';
-    document.body.appendChild(element);
-    element.click();
-    document.body.removeChild(element);
-    URL.revokeObjectURL(url);
   };
 
   const handlePrint = () => {
@@ -258,14 +246,15 @@ export const CvModal: React.FC<CvModalProps> = ({ onClose }) => {
               <Printer size={14} aria-hidden="true" />
               <span>Cetak / Simpan PDF</span>
             </button>
-            <button
-              type="button"
-              onClick={handleDownloadFile}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors"
+            <a
+              href={HERO_DATA.cvAtsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground no-underline hover:bg-secondary transition-colors"
             >
-              <Download size={14} aria-hidden="true" />
-              <span>Unduh TXT (ATS)</span>
-            </button>
+              <ExternalLink size={14} aria-hidden="true" />
+              <span>CV ATS (Drive)</span>
+            </a>
             <button
               type="button"
               onClick={handleCopyText}

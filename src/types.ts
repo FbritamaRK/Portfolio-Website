@@ -2,6 +2,8 @@ export interface Project {
   id: string;
   tag: string;
   title: string;
+  shortTitle?: string;
+  summary?: string;
   subtitle?: string;
   description: string;
   techStack: string[];
@@ -19,6 +21,9 @@ export interface SkillColumn {
 }
 
 export interface ExperienceItem {
+  shortRole?: string;
+  place?: string;
+  summary?: string;
   period: string;
   periodStyle: 'highlight' | 'dark' | 'outline';
   role: string;

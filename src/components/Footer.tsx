@@ -7,7 +7,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onBackToTop }) => {
   return (
-    <footer className="horizon-footer-glow text-foreground print:hidden">
+    <footer className="dark horizon-footer-glow text-foreground print:hidden">
       <div className="mx-auto max-w-5xl px-4 pt-14 pb-10 sm:px-6">
         <div className="flex flex-col items-center justify-between gap-5 sm:flex-row border-t border-foreground/15 pt-8">
           <p className="text-xs sm:text-sm font-medium text-foreground text-center sm:text-left">

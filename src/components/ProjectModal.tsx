@@ -1,18 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Project } from '../types';
-import { X, ExternalLink, Code2, FileText, Check, Copy } from 'lucide-react';
+import { X, ExternalLink, Check, Copy } from 'lucide-react';
 import { copyToClipboard } from '../utils/clipboard';
 
 interface ProjectModalProps {
   project: Project;
-  mode: 'demo' | 'repo';
   onClose: () => void;
 }
 
-export const ProjectModal: React.FC<ProjectModalProps> = ({ project, mode, onClose }) => {
-  const [activeTab, setActiveTab] = useState<'preview' | 'arch'>(
-    mode === 'demo' ? 'preview' : 'arch'
-  );
+export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const [copied, setCopied] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -34,7 +30,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, mode, onClo
     };
   }, [onClose]);
 
-  const targetUrl = activeTab === 'preview' ? project.demoUrl : project.repoUrl;
+  const targetUrl = project.demoUrl ?? project.repoUrl;
 
   const handleCopyLink = async () => {
     if (targetUrl) {
@@ -80,50 +76,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, mode, onClo
           </button>
         </div>
 
-        {/* Accessible Tabs */}
-        <div
-          role="tablist"
-          aria-label="Detail proyek"
-          className="flex border-b border-border bg-muted px-5"
-        >
-          <button
-            id="tab-preview"
-            role="tab"
-            type="button"
-            aria-selected={activeTab === 'preview'}
-            aria-controls="panel-preview"
-            onClick={() => setActiveTab('preview')}
-            className={`inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 text-xs sm:text-sm font-semibold transition-colors ${
-              activeTab === 'preview'
-                ? 'border-primary text-foreground'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <FileText size={15} aria-hidden="true" />
-            <span>Ringkasan &amp; Fitur</span>
-          </button>
-          <button
-            id="tab-arch"
-            role="tab"
-            type="button"
-            aria-selected={activeTab === 'arch'}
-            aria-controls="panel-arch"
-            onClick={() => setActiveTab('arch')}
-            className={`inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 text-xs sm:text-sm font-semibold transition-colors ${
-              activeTab === 'arch'
-                ? 'border-primary text-foreground'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Code2 size={15} aria-hidden="true" />
-            <span>Arsitektur &amp; Kode</span>
-          </button>
-        </div>
-
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
-          {activeTab === 'preview' && (
-            <div id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" className="space-y-5">
+          {(
+            <div className="space-y-5">
               <div>
                 <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
                   Ringkasan Proyek
@@ -176,23 +132,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, mode, onClo
             </div>
           )}
 
-          {activeTab === 'arch' && (
-            <div id="panel-arch" role="tabpanel" aria-labelledby="tab-arch" className="space-y-4">
-              <div className="dark rounded-lg bg-background p-4 font-mono text-xs text-[#62ecb5] border border-border">
-                <div className="mb-2.5 flex items-center justify-between border-b border-border pb-2 text-muted-foreground">
-                  <span>/{project.id}</span>
-                  <span>Struktur Modul</span>
-                </div>
-                <pre className="overflow-x-auto leading-relaxed whitespace-pre">
-                  {project.archTree || `├── src/\n│   ├── components/\n│   └── modules/\n└── README.md`}
-                </pre>
-              </div>
-              <p className="text-sm leading-[1.7] text-muted-foreground">
-                {project.archDescription ||
-                  'Arsitektur dirancang secara modular dengan pemisahan dependensi sehingga setiap komponen mudah diuji secara independen.'}
-              </p>
-            </div>
-          )}
         </div>
 
         {/* Footer */}
@@ -218,9 +157,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, mode, onClo
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-foreground px-4 py-2 text-xs font-semibold text-background hover:opacity-90 transition-opacity no-underline"
                 >
-                  <span>{activeTab === 'preview' ? 'Buka Demo' : 'Buka GitHub'}</span>
+                  <span>{project.demoUrl ? 'Buka Demo' : 'Buka GitHub'}</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
+                {project.demoUrl && project.repoUrl && (
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-xs font-semibold text-foreground no-underline">
+                    Kode di GitHub <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                )}
               </>
             )}
           </div>

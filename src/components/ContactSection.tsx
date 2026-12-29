@@ -70,23 +70,12 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="kontak" className="bg-background text-foreground py-16 sm:py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <div className="gsap-reveal pb-6 relative">
-          <span className="inline-flex items-center rounded-md border border-border bg-accent px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-accent-foreground mb-4">
-            07 &middot; Kontak &amp; Kolaborasi
-          </span>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.12] text-foreground">
-            Mari berdiskusi
-          </h2>
-          <p className="mt-4 max-w-[58ch] text-base sm:text-[17px] leading-[1.7] text-muted-foreground">
-            Terbuka untuk peluang kerja front-end, audit aksesibilitas WCAG 2.2 AA, maupun kolaborasi proyek digital.
-          </p>
-          <div
-            className="gsap-rule-draw absolute bottom-0 left-0 right-0 h-px bg-border"
-            aria-hidden="true"
-          />
-        </div>
+    <section id="kontak" className="dark mx-2 mb-4 rounded-[2.5rem] bg-background text-foreground py-20 sm:py-28">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <h2 className="gsap-reveal text-center font-display text-6xl sm:text-9xl font-medium tracking-[-0.04em]">
+          Ayo ngobrol
+        </h2>
+        <p className="gsap-reveal mt-4 text-center text-lg text-muted-foreground">Terbuka untuk kerja front-end dan audit aksesibilitas.</p>
 
         <div className="gsap-reveal mt-12 grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Left Column: Direct Details & Social Links */}
@@ -127,8 +116,8 @@ export const ContactSection: React.FC = () => {
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                       {copiedEmail ? (
                         <>
-                          <Check size={14} className="text-emerald-700" aria-hidden="true" />
-                          <span className="font-semibold text-emerald-700">Tersalin</span>
+                          <Check size={14} className="text-[#62ecb5]" aria-hidden="true" />
+                          <span className="font-semibold text-[#62ecb5]">Tersalin</span>
                         </>
                       ) : (
                         <>
@@ -160,7 +149,7 @@ export const ContactSection: React.FC = () => {
 
           {/* Right Column: Contact Form */}
           <div className="md:col-span-7">
-            <div className="rounded-xl border border-border bg-card text-card-foreground p-6 sm:p-7 shadow-[var(--shadow-sm)]">
+            <div className="gsap-stagger-item rounded-[2rem] bg-card text-card-foreground p-6 sm:p-10 shadow-[var(--shadow-sm)]">
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <div>
                   <label
@@ -219,7 +208,7 @@ export const ContactSection: React.FC = () => {
                 {status === 'error' && (
                   <div
                     role="alert"
-                    className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm leading-relaxed text-red-900"
+                    className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm leading-relaxed text-red-200"
                   >
                     {statusMessage}
                   </div>
@@ -239,7 +228,7 @@ export const ContactSection: React.FC = () => {
                     id="btn-kirim-pesan"
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-foreground px-6 py-2.5 text-sm font-semibold text-background hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 transition-all disabled:opacity-60"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-white px-10 py-3 text-sm font-semibold text-[#000] hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 transition-all disabled:opacity-60"
                   >
                     {status === 'submitting' ? 'Mengirim Pesan...' : 'Kirim Pesan'}
                   </button>
