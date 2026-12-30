@@ -216,7 +216,7 @@ export default function App() {
         </div>
 
         {/* Light Contact & Mint Horizon Footer */}
-        <div className="bg-background text-foreground">
+        <div className="bg-background text-foreground pt-5">
           <ContactSection />
         </div>
       </main>
