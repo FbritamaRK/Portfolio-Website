@@ -228,40 +228,37 @@ export const PROJECTS_DATA: Project[] = [
       'Arsitektur web client-side murni berbasis Vanilla JavaScript dan HTML5/CSS3 yang dioptimalkan untuk zero-latency input. Menggabungkan sintesis audio prosedural via Web Audio API, generator permutasi jebakan psikotes dinamis, serta diff highlighting otomatis untuk analisis evaluasi visual instan.',
   },
   {
-    id: 'project-recyclearn',
-    shortTitle: 'Recyclearn',
-    summary: 'Aplikasi Android untuk belajar memilah sampah.',
+    id: 'project-kostkita',
+    shortTitle: 'KostKita',
+    summary: 'Direktori pencarian kost dengan filter URL dan kontak pemilik langsung.',
     tag: '#PROYEK-05',
-    title: 'Recyclearn – Edukasi Pengelolaan Sampah',
-    subtitle: 'Team Project, Universitas Islam Indonesia (Okt 2024 – Jan 2025)',
+    title: 'KostKita – Direktori & Pencarian Hunian Kost',
+    subtitle: 'Web Application - React & Vite (2026)',
     description:
-      'Aplikasi mobile edukasi pengelolaan sampah berbasis Android dengan Kotlin, MVVM, dan Clean Architecture yang dilengkapi layar klasifikasi tiga kategori sampah serta performa buka aplikasi yang cepat.',
-    techStack: ['Android', 'Kotlin', 'MVVM', 'Clean Architecture', 'Mobile UI/UX', 'Performance'],
-    demoUrl: 'https://github.com/FbritamaRK',
-    repoUrl: 'https://github.com/FbritamaRK',
-    metrics: 'Waktu Buka Aplikasi: 4s → 2s (50% Lebih Cepat) | MVVM & Clean Architecture | 3 Kategori Sampah',
+      'Aplikasi web direktori dan pencarian hunian kost berbasis React dan Vite untuk menelusuri kamar yang masih tersedia berdasarkan lokasi, kota, tipe penghuni, serta urutan harga, dan menghubungi pemilik kost secara langsung melalui WhatsApp atau telepon tanpa perantara.',
+    techStack: ['React.js', 'React Router', 'JavaScript (ES6+)', 'Vite', 'GSAP', 'URL Search Params'],
+    demoUrl: 'https://kost-kita-delta.vercel.app/',
+    repoUrl: 'https://github.com/FbritamaRK/KostKita',
+    metrics: 'URL-Synced Filter & Search | Galeri Foto Interaktif | Kontak Langsung WhatsApp/Telepon',
     highlights: [
-      'Mengembangkan aplikasi edukasi pengelolaan sampah berbasis Android dengan Kotlin, MVVM, dan Clean Architecture.',
-      'Membangun layar klasifikasi sampah (organik, non-organik, B3).',
-      'Memperbaiki bug dan mempercepat waktu buka aplikasi dari 4 detik menjadi 2 detik.',
+      'Menampilkan daftar kost yang masih memiliki kamar tersedia dengan pencarian instan area/nama kost, filter kota, tipe penghuni (Putri, Putra, Campur), pengurutan harga, dan pemuatan bertahap 12 kost per halaman.',
+      'Menyinkronkan seluruh status pencarian, filter, urutan, dan dialog detail (?q=, ?kota=, ?tipe=, ?urut=, ?id=) ke parameter URL agar tautan pencarian dapat dibagikan langsung.',
+      'Membangun dialog detail kost dengan galeri foto interaktif, informasi sisa kamar, fasilitas, aturan kost, serta tombol kontak langsung pemilik melalui WhatsApp dan telepon.',
+      'Menyediakan modul pengelolaan listing pemilik (tambah, ubah, dan kelola unit kost) pada mode pengembangan.',
     ],
-    archTree: `├── app/src/main/java/com/recyclearn/
-│   ├── presentation/
-│   │   ├── ui/
-│   │   │   ├── classification/ (Organik, Non-organik, B3)
-│   │   │   ├── education/
-│   │   │   └── articles/
-│   │   └── viewmodel/
-│   ├── domain/
-│   │   ├── model/WasteItem.kt
-│   │   └── usecase/GetWasteClassificationUseCase.kt
-│   └── data/
-│       ├── repository/WasteRepositoryImpl.kt
-│       └── datasource/local/WasteDao.kt
-└── app/src/test/
-    └── UnitAndStartupPerformanceTests.kt`,
+    archTree: `├── index.html
+├── vite.config.js
+├── src/
+│   ├── App.jsx               # Routing publik & panel pemilik + header scroll-aware
+│   ├── pages/
+│   │   ├── Home.jsx          # Beranda & pintasan kategori Putri/Putra/Campur
+│   │   ├── KostList.jsx      # Pencarian, filter URL, load more & dialog detail
+│   │   └── owner/            # ManageListings.jsx, ListingForm.jsx, OwnerLayout.jsx
+│   ├── components/           # HowTo.jsx, States.jsx
+│   ├── lib/                  # store.js, format.js, motion.js
+│   └── data/seed.js          # Data awal daftar kost`,
     archDescription:
-      'Penerapan pola MVVM dengan Clean Architecture (Presentation, Domain, Data) untuk skalabilitas kode, pengujian unit yang terisolasi, serta optimasi startup time dari 4 detik menjadi 2 detik.',
+      'Arsitektur React SPA menggunakan React Router, sinkronisasi state filter berbasis parameter URL, modul utilitas store/format terpisah, serta animasi antarmuka dengan GSAP.',
   },
   {
     id: 'project-fight-for-castle',
@@ -300,6 +297,42 @@ export const PROJECTS_DATA: Project[] = [
 │       └── BattleStage.unity`,
     archDescription:
       'Arsitektur berorientasi objek dalam Unity dengan pemisahan modul AI pathfinding berbasis grid, state machine musuh, 5 mekanika inti gameplay, dan controller pertahanan istana yang sinkron.',
+  },
+  {
+    id: 'project-recyclearn',
+    shortTitle: 'Recyclearn',
+    summary: 'Aplikasi Android untuk belajar memilah sampah.',
+    tag: '#PROYEK-07',
+    title: 'Recyclearn – Edukasi Pengelolaan Sampah',
+    subtitle: 'Team Project, Universitas Islam Indonesia (Okt 2024 – Jan 2025)',
+    description:
+      'Aplikasi mobile edukasi pengelolaan sampah berbasis Android dengan Kotlin, MVVM, dan Clean Architecture yang dilengkapi layar klasifikasi tiga kategori sampah serta performa buka aplikasi yang cepat.',
+    techStack: ['Android', 'Kotlin', 'MVVM', 'Clean Architecture', 'Mobile UI/UX', 'Performance'],
+    demoUrl: 'https://github.com/FbritamaRK',
+    repoUrl: 'https://github.com/FbritamaRK',
+    metrics: 'Waktu Buka Aplikasi: 4s → 2s (50% Lebih Cepat) | MVVM & Clean Architecture | 3 Kategori Sampah',
+    highlights: [
+      'Mengembangkan aplikasi edukasi pengelolaan sampah berbasis Android dengan Kotlin, MVVM, dan Clean Architecture.',
+      'Membangun layar klasifikasi sampah (organik, non-organik, B3).',
+      'Memperbaiki bug dan mempercepat waktu buka aplikasi dari 4 detik menjadi 2 detik.',
+    ],
+    archTree: `├── app/src/main/java/com/recyclearn/
+│   ├── presentation/
+│   │   ├── ui/
+│   │   │   ├── classification/ (Organik, Non-organik, B3)
+│   │   │   ├── education/
+│   │   │   └── articles/
+│   │   └── viewmodel/
+│   ├── domain/
+│   │   ├── model/WasteItem.kt
+│   │   └── usecase/GetWasteClassificationUseCase.kt
+│   └── data/
+│       ├── repository/WasteRepositoryImpl.kt
+│       └── datasource/local/WasteDao.kt
+└── app/src/test/
+    └── UnitAndStartupPerformanceTests.kt`,
+    archDescription:
+      'Penerapan pola MVVM dengan Clean Architecture (Presentation, Domain, Data) untuk skalabilitas kode, pengujian unit yang terisolasi, serta optimasi startup time dari 4 detik menjadi 2 detik.',
   },
 ];
 
