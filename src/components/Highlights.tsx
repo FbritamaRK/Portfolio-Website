@@ -6,7 +6,7 @@ import { Compare } from './Compare';
 const PILLARS = [
   ['Pengembangan', 'Antarmuka web dengan React.js dan TypeScript, serta aplikasi Android dengan Kotlin.'],
   ['Desain UI/UX', 'Wireframe dan prototipe di Figma dengan pendekatan yang berpusat pada manusia.'],
-  ['Pengujian', 'Audit aksesibilitas WCAG 2.2 AA, evaluasi kenyamanan antarmuka, dan uji langsung bersama pengguna.'],
+  ['Pengujian', 'Audit aksesibilitas, evaluasi kenyamanan antarmuka, dan uji langsung bersama pengguna.'],
 ];
 
 const WAYS = [
