@@ -88,10 +88,139 @@ export const SKILLS_DATA: SkillColumn[] = [
 */
 export const PROJECTS_DATA: Project[] = [
   {
+    id: 'project-kraeplin-simulator',
+    shortTitle: 'Simulator Kraepelin',
+    summary: 'Latihan psikotes dengan timer dan sinyal suara.',
+    tag: '#PROYEK-01',
+    title: 'Kraepelin & Pauli Simulator',
+    subtitle: 'Web Application - Interactive Psychological Assessment (2026)',
+    description:
+      'Aplikasi simulator psikotes interaktif untuk Tes Kraepelin dan Tes Pauli (Tes Koran / Hitungan Cepat) berbasis web yang dirancang untuk persiapan ujian asesmen seleksi kerja profesional (BUMN, Perbankan, Swasta, CPNS). Dilengkapi sistem auto-timer 15 detik/lajur, audio synthesizer sinyal lonceng "PINDAH LAJUR!", serta directional adaptive auto-scroll.',
+    techStack: ['JavaScript (ES6+)', 'HTML5 & CSS3', 'Web Audio API', 'Adaptive Auto-Scroll', 'Performance Metrics'],
+    demoUrl: 'https://kraeplin-simulator.vercel.app/',
+    repoUrl: 'https://github.com/FbritamaRK/Kraeplin-Simulator',
+    metrics: 'Web Audio Synthesizer | Adaptive Auto-Scroll | Standar Asesmen 50 Lajur @ 15s',
+    highlights: [
+      'Mengembangkan simulator web interaktif untuk Tes Kraepelin (bawah ke atas) dan Tes Pauli (atas ke bawah) sesuai standar asesmen psikologi kerja profesional.',
+      'Mengimplementasikan sistem pewaktuan otomatis (15 detik/lajur) dengan sintesis suara lonceng "PINDAH LAJUR!" dan beep warning berbasis Web Audio API.',
+      'Merancang directional adaptive auto-scroll dan focus tracking mulus yang mendukung kontrol keyboard PC numpad maupun mobile keyboard.',
+      'Mengkalkulasi metrik evaluasi kecepatan, grafik ketelitian, dan analisis ritme stabilitas konsentrasi secara real-time.',
+    ],
+    archTree: `├── index.html                # Konfigurasi simulasi, instruksi pengerjaan, & mode lajur
+├── playKraep.html            # Antarmuka simulasi pengerjaan Kraepelin & Pauli
+├── styles.css                # Sistem layout grid lajur, tipografi, & visual alerts
+├── app.js                    # State machine ujian, Web Audio API chime, timer lajur, & skor
+└── README.md                 # Dokumentasi komprehensif panduan psikotes & fitur aplikasi`,
+    archDescription:
+      'Arsitektur web client-side murni (Vanilla JS, HTML5, CSS3) tanpa dependensi eksternal untuk menjamin zero-latency input dan manipulasi DOM instan saat perpindahan lajur angka cepat.',
+  },
+  {
+    id: 'project-intelligence-test',
+    shortTitle: 'Tes Ketelitian',
+    summary: 'Latihan clerical test untuk seleksi kerja.',
+    tag: '#PROYEK-02',
+    title: 'Simulasi Tes Ketelitian Data (Clerical Test)',
+    subtitle: 'Web Application - Interactive Psychological Assessment (2026)',
+    description:
+      'Aplikasi simulasi tes ketelitian data interaktif (Clerical Aptitude & Accuracy Test) berbasis web yang dirancang khusus untuk persiapan menghadapi psikotes seleksi lowongan pekerjaan di BUMN, Perbankan (Bank BCA, Mandiri, BNI, BRI), CPNS / Kementerian, serta Perusahaan Swasta & Multinasional. Menguji kecepatan reaksi mata, konsentrasi fokus, dan ketelitian membandingkan dua blok data dalam batas waktu presisi sub-detik.',
+    techStack: [
+      'JavaScript (ES6+)',
+      'HTML5 & CSS3',
+      'Web Audio API',
+      'Vite',
+      'Keyboard & Touch Engine',
+      'Diff Highlighting Engine',
+    ],
+    demoUrl: 'https://intelligence-test-eosin.vercel.app/',
+    repoUrl: 'https://github.com/FbritamaRK/Intelligence-Test',
+    metrics: 'Web Audio Synthesizer | Timer Presisi 1-30s | Subtle Diff Trap Generator & Error Highlighting',
+    highlights: [
+      'Mengembangkan simulator tes ketelitian data (Clerical Aptitude) dengan 5 kategori data: Angka (0-9), Alfanumerik, Huruf Acak, Nama/Instansi, dan Campuran.',
+      'Merancang sistem pewaktuan fleksibel (1.0 - 30.0 detik/soal) dengan progress bar visual dinamis dan peringatan waktu kritis.',
+      'Mengimplementasikan generator jebakan psikotes realistis (transposition urutan angka, lookalike pairs seperti 3 vs 8, O vs 0, B vs 8).',
+      'Menyediakan sound effects synthesizer prosedural berbasis Web Audio API (tanpa aset audio eksternal) dengan kontrol toggle suara.',
+      'Fitur evaluasi mendalam: kalkulasi akurasi (%), grade ketelitian psikotes, kecepatan respon, visualisasi diff error highlight warna merah, dan mode "Ulangi yang Salah".',
+      'Mendukung kontrol ganda: pintasan keyboard penuh (Spasi/Enter, 1/S, 2/T) untuk PC serta tombol sentuh responsif untuk smartphone/tablet.',
+    ],
+    archTree: `├── index.html                # Single Page App layout, panel quick-config, view-home & view-simulation
+├── style.css                 # Desain antarmuka responsif, typography JetBrains Mono, & alert styling
+├── app.js                    # SoundEffects (Web Audio API), RealDataPool generator, test engine, & diff review
+├── vite.config.js            # Konfigurasi dev server & build Vite (port 8080 host enabled)
+├── start.bat                 # One-click launcher untuk Windows & akses Wi-Fi LAN
+├── package.json              # Konfigurasi project & npm scripts
+└── README.md                 # Dokumentasi lengkap simulasi, panduan pengerjaan, & pintasan keyboard`,
+    archDescription:
+      'Arsitektur web client-side murni berbasis Vanilla JavaScript dan HTML5/CSS3 yang dioptimalkan untuk zero-latency input. Menggabungkan sintesis audio prosedural via Web Audio API, generator permutasi jebakan psikotes dinamis, serta diff highlighting otomatis untuk analisis evaluasi visual instan.',
+  },
+  {
+    id: 'project-kostkita',
+    shortTitle: 'KostKita',
+    summary: 'Direktori pencarian kost dengan filter URL dan kontak pemilik langsung.',
+    tag: '#PROYEK-03',
+    title: 'KostKita – Direktori & Pencarian Hunian Kost',
+    subtitle: 'Web Application - React & Vite (2026)',
+    description:
+      'Aplikasi web direktori dan pencarian hunian kost berbasis React dan Vite untuk menelusuri kamar yang masih tersedia berdasarkan lokasi, kota, tipe penghuni, serta urutan harga, dan menghubungi pemilik kost secara langsung melalui WhatsApp atau telepon tanpa perantara.',
+    techStack: ['React.js', 'React Router', 'JavaScript (ES6+)', 'Vite', 'GSAP', 'URL Search Params'],
+    demoUrl: 'https://kost-kita-delta.vercel.app/',
+    repoUrl: 'https://github.com/FbritamaRK/KostKita',
+    metrics: 'URL-Synced Filter & Search | Galeri Foto Interaktif | Kontak Langsung WhatsApp/Telepon',
+    highlights: [
+      'Menampilkan daftar kost yang masih memiliki kamar tersedia dengan pencarian instan area/nama kost, filter kota, tipe penghuni (Putri, Putra, Campur), pengurutan harga, dan pemuatan bertahap 12 kost per halaman.',
+      'Menyinkronkan seluruh status pencarian, filter, urutan, dan dialog detail (?q=, ?kota=, ?tipe=, ?urut=, ?id=) ke parameter URL agar tautan pencarian dapat dibagikan langsung.',
+      'Membangun dialog detail kost dengan galeri foto interaktif, informasi sisa kamar, fasilitas, aturan kost, serta tombol kontak langsung pemilik melalui WhatsApp dan telepon.',
+      'Menyediakan modul pengelolaan listing pemilik (tambah, ubah, dan kelola unit kost) pada mode pengembangan.',
+    ],
+    archTree: `├── index.html
+├── vite.config.js
+├── src/
+│   ├── App.jsx               # Routing publik & panel pemilik + header scroll-aware
+│   ├── pages/
+│   │   ├── Home.jsx          # Beranda & pintasan kategori Putri/Putra/Campur
+│   │   ├── KostList.jsx      # Pencarian, filter URL, load more & dialog detail
+│   │   └── owner/            # ManageListings.jsx, ListingForm.jsx, OwnerLayout.jsx
+│   ├── components/           # HowTo.jsx, States.jsx
+│   ├── lib/                  # store.js, format.js, motion.js
+│   └── data/seed.js          # Data awal daftar kost`,
+    archDescription:
+      'Arsitektur React SPA menggunakan React Router, sinkronisasi state filter berbasis parameter URL, modul utilitas store/format terpisah, serta animasi antarmuka dengan GSAP.',
+  },
+  {
+    id: 'project-aurora',
+    shortTitle: 'AURORA',
+    summary: 'Website layanan wisata Northern Lights menuju Eropa Utara.',
+    tag: '#PROYEK-04',
+    title: 'AURORA – Layanan Wisata Northern Lights',
+    subtitle: 'Web Application - React, Tailwind CSS, GSAP & WebGL (2026)',
+    description:
+      'Website layanan perjalanan wisata untuk menyaksikan Northern Lights (aurora borealis) dari Indonesia menuju empat destinasi Arktik utama (Reykjavik, Tromsø, Rovaniemi, dan Abisko), lengkap dengan paket perjalanan 4 hingga 9 hari, galeri lanskap malam, FAQ musim terbaik, serta konsultasi langsung via WhatsApp.',
+    techStack: ['React.js', 'Tailwind CSS', 'GSAP', 'WebGL (OGL)', 'Lenis', 'Motion'],
+    demoUrl: 'https://auroralight.vercel.app/',
+    repoUrl: 'https://github.com/FbritamaRK/AURORA',
+    metrics: '4 Destinasi Arktik | Paket 4–9 Hari | Shader Aurora WebGL & Konsultasi WhatsApp',
+    highlights: [
+      'Merancang tampilan visual bertema langit Arktik menggunakan shader WebGL (OGL), transisi Lenis, serta animasi scroll GSAP dan Motion.',
+      'Menyajikan profil layanan, alur perjalanan (Consult, Plan, Prepare, Explore), 4 destinasi utama Eropa Utara, dan paket wisata berdurasi 4 hingga 9 hari dengan harga indikatif.',
+      'Menyediakan galeri foto lanskap aurora serta FAQ seputar musim terbaik (September–Maret), visa Schengen, dan perlengkapan musim dingin.',
+      'Mengarahkan konsultasi jadwal, jumlah rombongan, dan anggaran wisatawan langsung melalui WhatsApp tanpa formulir rumit.',
+    ],
+    archTree: `├── index.html
+├── vite.config.js
+├── public/images/            # Foto destinasi (abisko, lofoten, reykjavik, rovaniemi, tromso)
+└── src/
+    ├── App.jsx               # Struktur halaman utama & Lenis smooth scroll
+    ├── data.js               # Data destinasi, paket perjalanan, galeri, & FAQ
+    ├── reactbits/            # Shader Aurora (OGL), SplitText, SpotlightCard
+    ├── components/           # Art, Glass, Journey, Photo, Reveal, Sky, Wave
+    └── sections/             # Hero, Navbar, Destinations, Packages, Gallery, Faq, CTA, Footer`,
+    archDescription:
+      'Arsitektur React berbasis seksi modular dengan shader WebGL (OGL) untuk efek aurora, smooth scroll Lenis, serta koordinasi animasi GSAP dan Motion.',
+  },
+  {
     id: 'project-dpmptsp',
     shortTitle: 'Situs DPMPTSP',
     summary: 'Skor aksesibilitas naik dari 60 ke 95.',
-    tag: '#PROYEK-01',
+    tag: '#PROYEK-05',
     title: 'Perancangan Ulang Situs DPMPTSP Kab. Gunungkidul',
     subtitle: 'Proyek Tugas Akhir S1 (Sep 2025 – Jun 2026)',
     description:
@@ -130,7 +259,7 @@ export const PROJECTS_DATA: Project[] = [
     id: 'project-mangrove-bleberan',
     shortTitle: 'Ekowisata Mangrove',
     summary: 'Situs edukasi dan konservasi untuk Dusun Bleberan.',
-    tag: '#PROYEK-02',
+    tag: '#PROYEK-06',
     title: 'Situs Ekowisata Mangrove Dusun Bleberan',
     subtitle: 'Proyek Pengabdian Masyarakat / KKN (Jan 2026 – Mar 2026)',
     description:
@@ -163,106 +292,8 @@ export const PROJECTS_DATA: Project[] = [
       'Arsitektur web berbasis modul konten yang ringan dan responsif, dioptimalkan untuk akses cepat masyarakat pedesaan maupun wisatawan menggunakan koneksi internet mobile.',
   },
   {
-    id: 'project-kraeplin-simulator',
-    shortTitle: 'Simulator Kraepelin',
-    summary: 'Latihan psikotes dengan timer dan sinyal suara.',
-    tag: '#PROYEK-03',
-    title: 'Kraepelin & Pauli Simulator',
-    subtitle: 'Web Application - Interactive Psychological Assessment (2026)',
-    description:
-      'Aplikasi simulator psikotes interaktif untuk Tes Kraepelin dan Tes Pauli (Tes Koran / Hitungan Cepat) berbasis web yang dirancang untuk persiapan ujian asesmen seleksi kerja profesional (BUMN, Perbankan, Swasta, CPNS). Dilengkapi sistem auto-timer 15 detik/lajur, audio synthesizer sinyal lonceng "PINDAH LAJUR!", serta directional adaptive auto-scroll.',
-    techStack: ['JavaScript (ES6+)', 'HTML5 & CSS3', 'Web Audio API', 'Adaptive Auto-Scroll', 'Performance Metrics'],
-    demoUrl: 'https://kraeplin-simulator.vercel.app/',
-    repoUrl: 'https://github.com/FbritamaRK/Kraeplin-Simulator',
-    metrics: 'Web Audio Synthesizer | Adaptive Auto-Scroll | Standar Asesmen 50 Lajur @ 15s',
-    highlights: [
-      'Mengembangkan simulator web interaktif untuk Tes Kraepelin (bawah ke atas) dan Tes Pauli (atas ke bawah) sesuai standar asesmen psikologi kerja profesional.',
-      'Mengimplementasikan sistem pewaktuan otomatis (15 detik/lajur) dengan sintesis suara lonceng "PINDAH LAJUR!" dan beep warning berbasis Web Audio API.',
-      'Merancang directional adaptive auto-scroll dan focus tracking mulus yang mendukung kontrol keyboard PC numpad maupun mobile keyboard.',
-      'Mengkalkulasi metrik evaluasi kecepatan, grafik ketelitian, dan analisis ritme stabilitas konsentrasi secara real-time.',
-    ],
-    archTree: `├── index.html                # Konfigurasi simulasi, instruksi pengerjaan, & mode lajur
-├── playKraep.html            # Antarmuka simulasi pengerjaan Kraepelin & Pauli
-├── styles.css                # Sistem layout grid lajur, tipografi, & visual alerts
-├── app.js                    # State machine ujian, Web Audio API chime, timer lajur, & skor
-└── README.md                 # Dokumentasi komprehensif panduan psikotes & fitur aplikasi`,
-    archDescription:
-      'Arsitektur web client-side murni (Vanilla JS, HTML5, CSS3) tanpa dependensi eksternal untuk menjamin zero-latency input dan manipulasi DOM instan saat perpindahan lajur angka cepat.',
-  },
-  {
-    id: 'project-intelligence-test',
-    shortTitle: 'Tes Ketelitian',
-    summary: 'Latihan clerical test untuk seleksi kerja.',
-    tag: '#PROYEK-04',
-    title: 'Simulasi Tes Ketelitian Data (Clerical Test)',
-    subtitle: 'Web Application - Interactive Psychological Assessment (2026)',
-    description:
-      'Aplikasi simulasi tes ketelitian data interaktif (Clerical Aptitude & Accuracy Test) berbasis web yang dirancang khusus untuk persiapan menghadapi psikotes seleksi lowongan pekerjaan di BUMN, Perbankan (Bank BCA, Mandiri, BNI, BRI), CPNS / Kementerian, serta Perusahaan Swasta & Multinasional. Menguji kecepatan reaksi mata, konsentrasi fokus, dan ketelitian membandingkan dua blok data dalam batas waktu presisi sub-detik.',
-    techStack: [
-      'JavaScript (ES6+)',
-      'HTML5 & CSS3',
-      'Web Audio API',
-      'Vite',
-      'Keyboard & Touch Engine',
-      'Diff Highlighting Engine',
-    ],
-    demoUrl: 'https://intelligence-test-eosin.vercel.app/',
-    repoUrl: 'https://github.com/FbritamaRK/Intelligence-Test',
-    metrics: 'Web Audio Synthesizer | Timer Presisi 1-30s | Subtle Diff Trap Generator & Error Highlighting',
-    highlights: [
-      'Mengembangkan simulator tes ketelitian data (Clerical Aptitude) dengan 5 kategori data: Angka (0-9), Alfanumerik, Huruf Acak, Nama/Instansi, dan Campuran.',
-      'Merancang sistem pewaktuan fleksibel (1.0 - 30.0 detik/soal) dengan progress bar visual dinamis dan peringatan waktu kritis.',
-      'Mengimplementasikan generator jebakan psikotes realistis (transposition urutan angka, lookalike pairs seperti 3 vs 8, O vs 0, B vs 8).',
-      'Menyediakan sound effects synthesizer prosedural berbasis Web Audio API (tanpa aset audio eksternal) dengan kontrol toggle suara.',
-      'Fitur evaluasi mendalam: kalkulasi akurasi (%), grade ketelitian psikotes, kecepatan respon, visualisasi diff error highlight warna merah, dan mode "Ulangi yang Salah".',
-      'Mendukung kontrol ganda: pintasan keyboard penuh (Spasi/Enter, 1/S, 2/T) untuk PC serta tombol sentuh responsif untuk smartphone/tablet.',
-    ],
-    archTree: `├── index.html                # Single Page App layout, panel quick-config, view-home & view-simulation
-├── style.css                 # Desain antarmuka responsif, typography JetBrains Mono, & alert styling
-├── app.js                    # SoundEffects (Web Audio API), RealDataPool generator, test engine, & diff review
-├── vite.config.js            # Konfigurasi dev server & build Vite (port 8080 host enabled)
-├── start.bat                 # One-click launcher untuk Windows & akses Wi-Fi LAN
-├── package.json              # Konfigurasi project & npm scripts
-└── README.md                 # Dokumentasi lengkap simulasi, panduan pengerjaan, & pintasan keyboard`,
-    archDescription:
-      'Arsitektur web client-side murni berbasis Vanilla JavaScript dan HTML5/CSS3 yang dioptimalkan untuk zero-latency input. Menggabungkan sintesis audio prosedural via Web Audio API, generator permutasi jebakan psikotes dinamis, serta diff highlighting otomatis untuk analisis evaluasi visual instan.',
-  },
-  {
-    id: 'project-kostkita',
-    shortTitle: 'KostKita',
-    summary: 'Direktori pencarian kost dengan filter URL dan kontak pemilik langsung.',
-    tag: '#PROYEK-05',
-    title: 'KostKita – Direktori & Pencarian Hunian Kost',
-    subtitle: 'Web Application - React & Vite (2026)',
-    description:
-      'Aplikasi web direktori dan pencarian hunian kost berbasis React dan Vite untuk menelusuri kamar yang masih tersedia berdasarkan lokasi, kota, tipe penghuni, serta urutan harga, dan menghubungi pemilik kost secara langsung melalui WhatsApp atau telepon tanpa perantara.',
-    techStack: ['React.js', 'React Router', 'JavaScript (ES6+)', 'Vite', 'GSAP', 'URL Search Params'],
-    demoUrl: 'https://kost-kita-delta.vercel.app/',
-    repoUrl: 'https://github.com/FbritamaRK/KostKita',
-    metrics: 'URL-Synced Filter & Search | Galeri Foto Interaktif | Kontak Langsung WhatsApp/Telepon',
-    highlights: [
-      'Menampilkan daftar kost yang masih memiliki kamar tersedia dengan pencarian instan area/nama kost, filter kota, tipe penghuni (Putri, Putra, Campur), pengurutan harga, dan pemuatan bertahap 12 kost per halaman.',
-      'Menyinkronkan seluruh status pencarian, filter, urutan, dan dialog detail (?q=, ?kota=, ?tipe=, ?urut=, ?id=) ke parameter URL agar tautan pencarian dapat dibagikan langsung.',
-      'Membangun dialog detail kost dengan galeri foto interaktif, informasi sisa kamar, fasilitas, aturan kost, serta tombol kontak langsung pemilik melalui WhatsApp dan telepon.',
-      'Menyediakan modul pengelolaan listing pemilik (tambah, ubah, dan kelola unit kost) pada mode pengembangan.',
-    ],
-    archTree: `├── index.html
-├── vite.config.js
-├── src/
-│   ├── App.jsx               # Routing publik & panel pemilik + header scroll-aware
-│   ├── pages/
-│   │   ├── Home.jsx          # Beranda & pintasan kategori Putri/Putra/Campur
-│   │   ├── KostList.jsx      # Pencarian, filter URL, load more & dialog detail
-│   │   └── owner/            # ManageListings.jsx, ListingForm.jsx, OwnerLayout.jsx
-│   ├── components/           # HowTo.jsx, States.jsx
-│   ├── lib/                  # store.js, format.js, motion.js
-│   └── data/seed.js          # Data awal daftar kost`,
-    archDescription:
-      'Arsitektur React SPA menggunakan React Router, sinkronisasi state filter berbasis parameter URL, modul utilitas store/format terpisah, serta animasi antarmuka dengan GSAP.',
-  },
-  {
     id: 'project-fight-for-castle',
-    tag: '#PROYEK-06',
+    tag: '#PROYEK-07',
     title: "Fight for Castle: The Queen's Guard",
     subtitle: 'Team Project, Universitas Islam Indonesia (Sep 2024 – Jan 2025)',
     description:
@@ -302,7 +333,7 @@ export const PROJECTS_DATA: Project[] = [
     id: 'project-recyclearn',
     shortTitle: 'Recyclearn',
     summary: 'Aplikasi Android untuk belajar memilah sampah.',
-    tag: '#PROYEK-07',
+    tag: '#PROYEK-08',
     title: 'Recyclearn – Edukasi Pengelolaan Sampah',
     subtitle: 'Team Project, Universitas Islam Indonesia (Okt 2024 – Jan 2025)',
     description:
