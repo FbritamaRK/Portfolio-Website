@@ -6,14 +6,14 @@ import { Compare } from './Compare';
 const PILLARS = [
   ['Pengembangan', 'Antarmuka web dengan React.js dan TypeScript, serta aplikasi Android dengan Kotlin.'],
   ['Desain UI/UX', 'Wireframe dan prototipe di Figma dengan pendekatan yang berpusat pada manusia.'],
-  ['Pengujian', 'Audit WCAG 2.2 AA, pembaca layar NVDA, dan uji langsung bersama pengguna.'],
+  ['Pengujian', 'Audit aksesibilitas WCAG 2.2 AA, evaluasi kenyamanan antarmuka, dan uji langsung bersama pengguna.'],
 ];
 
 const WAYS = [
-  ['Audit', 'Memeriksa halaman dengan WAVE, NVDA, dan keyboard untuk menemukan hambatan.', 'bg-[#f7f7f7]'],
-  ['Rancang', 'Menyusun wireframe dan prototipe di Figma yang berpusat pada pengguna.', 'bg-[#f7f7f7]'],
-  ['Bangun', 'Menulis antarmuka React dan TypeScript dengan HTML semantik.', 'bg-[#f7f7f7]'],
-  ['Uji', 'Mencoba bersama pengguna, termasuk penyandang disabilitas.', 'bg-[#f7f7f7]'],
+  ['Audit', 'Meninjau alur dan kondisi antarmuka untuk menemukan hambatan kegunaan maupun aksesibilitas sejak awal.', 'bg-[#f7f7f7]'],
+  ['Rancang', 'Menyusun struktur informasi, tata letak, dan prototipe interaktif agar solusi terarah sebelum masuk tahap pengembangan.', 'bg-[#f7f7f7]'],
+  ['Bangun', 'Mengubah rancangan menjadi antarmuka modern yang bersih, adaptif di berbagai perangkat, dan mudah dipelihara.', 'bg-[#f7f7f7]'],
+  ['Uji', 'Memvalidasi fungsi, aksesibilitas, dan kemudahan pakai bersama pengguna nyata agar produk siap digunakan semua orang.', 'bg-[#f7f7f7]'],
 ];
 
 export const Highlights: React.FC = () => {
