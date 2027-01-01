@@ -153,10 +153,72 @@ export const PROJECTS_DATA: Project[] = [
       'Arsitektur web client-side murni berbasis Vanilla JavaScript dan HTML5/CSS3 yang dioptimalkan untuk zero-latency input. Menggabungkan sintesis audio prosedural via Web Audio API, generator permutasi jebakan psikotes dinamis, serta diff highlighting otomatis untuk analisis evaluasi visual instan.',
   },
   {
+    id: 'project-aurora',
+    shortTitle: 'AURORA',
+    summary: 'Website layanan wisata Northern Lights menuju Eropa Utara.',
+    tag: '#PROYEK-03',
+    title: 'AURORA – Layanan Wisata Northern Lights',
+    subtitle: 'Web Application - React, Tailwind CSS, GSAP & WebGL (2026)',
+    description:
+      'Website layanan perjalanan wisata untuk menyaksikan Northern Lights (aurora borealis) dari Indonesia menuju empat destinasi Arktik utama (Reykjavik, Tromsø, Rovaniemi, dan Abisko), lengkap dengan paket perjalanan 4 hingga 9 hari, galeri lanskap malam, FAQ musim terbaik, serta konsultasi langsung via WhatsApp.',
+    techStack: ['React.js', 'Tailwind CSS', 'GSAP', 'WebGL (OGL)', 'Lenis', 'Motion'],
+    demoUrl: 'https://auroralight.vercel.app/',
+    repoUrl: 'https://github.com/FbritamaRK/AURORA',
+    metrics: '4 Destinasi Arktik | Paket 4–9 Hari | Shader Aurora WebGL & Konsultasi WhatsApp',
+    highlights: [
+      'Merancang tampilan visual bertema langit Arktik menggunakan shader WebGL (OGL), transisi Lenis, serta animasi scroll GSAP dan Motion.',
+      'Menyajikan profil layanan, alur perjalanan (Consult, Plan, Prepare, Explore), 4 destinasi utama Eropa Utara, dan paket wisata berdurasi 4 hingga 9 hari dengan harga indikatif.',
+      'Menyediakan galeri foto lanskap aurora serta FAQ seputar musim terbaik (September–Maret), visa Schengen, dan perlengkapan musim dingin.',
+      'Mengarahkan konsultasi jadwal, jumlah rombongan, dan anggaran wisatawan langsung melalui WhatsApp tanpa formulir rumit.',
+    ],
+    archTree: `├── index.html
+├── vite.config.js
+├── public/images/            # Foto destinasi (abisko, lofoten, reykjavik, rovaniemi, tromso)
+└── src/
+    ├── App.jsx               # Struktur halaman utama & Lenis smooth scroll
+    ├── data.js               # Data destinasi, paket perjalanan, galeri, & FAQ
+    ├── reactbits/            # Shader Aurora (OGL), SplitText, SpotlightCard
+    ├── components/           # Art, Glass, Journey, Photo, Reveal, Sky, Wave
+    └── sections/             # Hero, Navbar, Destinations, Packages, Gallery, Faq, CTA, Footer`,
+    archDescription:
+      'Arsitektur React berbasis seksi modular dengan shader WebGL (OGL) untuk efek aurora, smooth scroll Lenis, serta koordinasi animasi GSAP dan Motion.',
+  },
+  {
+    id: 'project-fintide',
+    shortTitle: 'Fintide',
+    summary: 'Profil dan katalog budidaya ikan koi serta ikan hias air tawar.',
+    tag: '#PROYEK-04',
+    title: 'Fintide – Profil & Katalog Budidaya Ikan Koi dan Ikan Hias',
+    subtitle: 'Web Application - React, TypeScript, Tailwind CSS & GSAP (2027)',
+    description:
+      'Website profil dan katalog digital untuk usaha budidaya ikan koi serta ikan hias air tawar yang menyajikan cerita pemeliharaan dan karantina, perbandingan ukuran ikan, katalog varietas dengan daftar favorit, peta lokasi farm, hingga formulir konsultasi stok dan kebutuhan kolam.',
+    techStack: ['React.js', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Lenis', 'Motion'],
+    demoUrl: 'https://fintideaqua.vercel.app',
+    repoUrl: 'https://github.com/FbritamaRK/Fintide',
+    metrics: 'Katalog Koi & Ikan Hias | Daftar Favorit Interaktif | Visualisasi Kolam & Konsultasi Stok',
+    highlights: [
+      'Menyajikan cerita budidaya, standar filtrasi air dan karantina, sorotan koleksi unggulan, serta visualisasi perbandingan ukuran ikan.',
+      'Membangun katalog ikan koi dan ikan hias air tawar lengkap dengan detail pola warna, kebutuhan parameter air, serta fitur daftar favorit untuk membandingkan varietas pilihan.',
+      'Menghadirkan peta lokasi farm dan jangkauan pengiriman, panduan perawatan, serta FAQ seputar persiapan kolam dan adaptasi ikan baru.',
+      'Mengintegrasikan formulir konsultasi stok dan kecocokan kolam langsung dengan daftar ikan favorit yang dipilih pengunjung.',
+    ],
+    archTree: `├── index.html
+├── vite.config.ts
+├── public/images/            # Foto varietas koi, ikan hias air tawar, & fasilitas kolam
+└── src/
+    ├── App.tsx               # Shell aplikasi utama & alur seksi
+    ├── data/                 # fishCatalog.ts, indonesiaMap.ts, siteContent.ts, testimonials.ts
+    ├── hooks/                # useMotion.ts, useScrollEffects.ts
+    ├── components/           # KoiPond, ExplodedPond, IndonesiaGlobe, CareTabs, InquiryDialog
+    └── components/sections/  # CatalogSection, SizeSection, FarmMapSection, ServicesSection, InquirySection`,
+    archDescription:
+      'Arsitektur React + TypeScript modular dengan pemisahan data katalog bertipe kuat, custom hooks untuk efek scroll GSAP dan Lenis, serta integrasi state favorit ke alur konsultasi.',
+  },
+  {
     id: 'project-kostkita',
     shortTitle: 'KostKita',
     summary: 'Direktori pencarian kost dengan filter URL dan kontak pemilik langsung.',
-    tag: '#PROYEK-03',
+    tag: '#PROYEK-05',
     title: 'KostKita – Direktori & Pencarian Hunian Kost',
     subtitle: 'Web Application - React & Vite (2026)',
     description:
@@ -186,41 +248,10 @@ export const PROJECTS_DATA: Project[] = [
       'Arsitektur React SPA menggunakan React Router, sinkronisasi state filter berbasis parameter URL, modul utilitas store/format terpisah, serta animasi antarmuka dengan GSAP.',
   },
   {
-    id: 'project-aurora',
-    shortTitle: 'AURORA',
-    summary: 'Website layanan wisata Northern Lights menuju Eropa Utara.',
-    tag: '#PROYEK-04',
-    title: 'AURORA – Layanan Wisata Northern Lights',
-    subtitle: 'Web Application - React, Tailwind CSS, GSAP & WebGL (2026)',
-    description:
-      'Website layanan perjalanan wisata untuk menyaksikan Northern Lights (aurora borealis) dari Indonesia menuju empat destinasi Arktik utama (Reykjavik, Tromsø, Rovaniemi, dan Abisko), lengkap dengan paket perjalanan 4 hingga 9 hari, galeri lanskap malam, FAQ musim terbaik, serta konsultasi langsung via WhatsApp.',
-    techStack: ['React.js', 'Tailwind CSS', 'GSAP', 'WebGL (OGL)', 'Lenis', 'Motion'],
-    demoUrl: 'https://auroralight.vercel.app/',
-    repoUrl: 'https://github.com/FbritamaRK/AURORA',
-    metrics: '4 Destinasi Arktik | Paket 4–9 Hari | Shader Aurora WebGL & Konsultasi WhatsApp',
-    highlights: [
-      'Merancang tampilan visual bertema langit Arktik menggunakan shader WebGL (OGL), transisi Lenis, serta animasi scroll GSAP dan Motion.',
-      'Menyajikan profil layanan, alur perjalanan (Consult, Plan, Prepare, Explore), 4 destinasi utama Eropa Utara, dan paket wisata berdurasi 4 hingga 9 hari dengan harga indikatif.',
-      'Menyediakan galeri foto lanskap aurora serta FAQ seputar musim terbaik (September–Maret), visa Schengen, dan perlengkapan musim dingin.',
-      'Mengarahkan konsultasi jadwal, jumlah rombongan, dan anggaran wisatawan langsung melalui WhatsApp tanpa formulir rumit.',
-    ],
-    archTree: `├── index.html
-├── vite.config.js
-├── public/images/            # Foto destinasi (abisko, lofoten, reykjavik, rovaniemi, tromso)
-└── src/
-    ├── App.jsx               # Struktur halaman utama & Lenis smooth scroll
-    ├── data.js               # Data destinasi, paket perjalanan, galeri, & FAQ
-    ├── reactbits/            # Shader Aurora (OGL), SplitText, SpotlightCard
-    ├── components/           # Art, Glass, Journey, Photo, Reveal, Sky, Wave
-    └── sections/             # Hero, Navbar, Destinations, Packages, Gallery, Faq, CTA, Footer`,
-    archDescription:
-      'Arsitektur React berbasis seksi modular dengan shader WebGL (OGL) untuk efek aurora, smooth scroll Lenis, serta koordinasi animasi GSAP dan Motion.',
-  },
-  {
     id: 'project-dpmptsp',
     shortTitle: 'Situs DPMPTSP',
     summary: 'Skor aksesibilitas naik dari 60 ke 95.',
-    tag: '#PROYEK-05',
+    tag: '#PROYEK-06',
     title: 'Perancangan Ulang Situs DPMPTSP Kab. Gunungkidul',
     subtitle: 'Proyek Tugas Akhir S1 (Sep 2025 – Jun 2026)',
     description:
@@ -259,7 +290,7 @@ export const PROJECTS_DATA: Project[] = [
     id: 'project-mangrove-bleberan',
     shortTitle: 'Ekowisata Mangrove',
     summary: 'Situs edukasi dan konservasi untuk Dusun Bleberan.',
-    tag: '#PROYEK-06',
+    tag: '#PROYEK-07',
     title: 'Situs Ekowisata Mangrove Dusun Bleberan',
     subtitle: 'Proyek Pengabdian Masyarakat / KKN (Jan 2026 – Mar 2026)',
     description:
@@ -293,7 +324,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'project-fight-for-castle',
-    tag: '#PROYEK-07',
+    tag: '#PROYEK-08',
     title: "Fight for Castle: The Queen's Guard",
     subtitle: 'Team Project, Universitas Islam Indonesia (Sep 2024 – Jan 2025)',
     description:
@@ -333,7 +364,7 @@ export const PROJECTS_DATA: Project[] = [
     id: 'project-recyclearn',
     shortTitle: 'Recyclearn',
     summary: 'Aplikasi Android untuk belajar memilah sampah.',
-    tag: '#PROYEK-08',
+    tag: '#PROYEK-09',
     title: 'Recyclearn – Edukasi Pengelolaan Sampah',
     subtitle: 'Team Project, Universitas Islam Indonesia (Okt 2024 – Jan 2025)',
     description:

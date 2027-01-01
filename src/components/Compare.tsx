@@ -84,7 +84,7 @@ export const Compare: React.FC = () => {
   return (
     <figure ref={root} className="mt-24 rounded-[28px] bg-black px-4 py-12 text-white sm:px-10">
       <h3 className="text-center font-display text-3xl sm:text-4xl">Dari Wireframe ke Antarmuka</h3>
-      <p className="mt-2 text-center text-sm text-[#c9c9cd]">Rancangan diterjemahkan menjadi komponen React yang responsif.</p>
+      <p className="mt-2 text-center text-sm text-[#c9c9cd]">Rancangan diterjemahkan menjadi komponen yang responsif.</p>
       <div className="stage mt-8 overflow-hidden rounded-2xl border border-white/20 bg-[#191c1f] shadow-[0_30px_100px_rgba(111,160,255,0.45)]">
         <div className="flex items-center gap-1.5 px-3 py-3" aria-hidden="true">
           {['bg-[#ff5f57]', 'bg-[#febc2e]', 'bg-[#28c840]'].map((c) => <span key={c} className={`h-3 w-3 rounded-full ${c}`} />)}

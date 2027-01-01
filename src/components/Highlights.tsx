@@ -13,7 +13,7 @@ const WAYS = [
   ['Audit', 'Meninjau alur dan kondisi antarmuka untuk menemukan hambatan kegunaan maupun aksesibilitas sejak awal.', 'bg-[#f7f7f7]'],
   ['Rancang', 'Menyusun struktur informasi, tata letak, dan prototipe interaktif agar solusi terarah sebelum masuk tahap pengembangan.', 'bg-[#f7f7f7]'],
   ['Bangun', 'Mengubah rancangan menjadi antarmuka modern yang bersih, adaptif di berbagai perangkat, dan mudah dipelihara.', 'bg-[#f7f7f7]'],
-  ['Uji', 'Memvalidasi fungsi, aksesibilitas, dan kemudahan pakai bersama pengguna nyata agar produk siap digunakan semua orang.', 'bg-[#f7f7f7]'],
+  ['Uji', 'Memvalidasi fungsi, aksesibtilitas, dan kemudahan pakai bersama pengguna nyata agar produk siap digunakan semua orang.', 'bg-[#f7f7f7]'],
 ];
 
 export const Highlights: React.FC = () => {
